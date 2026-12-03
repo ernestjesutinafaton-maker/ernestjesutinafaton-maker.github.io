@@ -90,6 +90,7 @@ const EN = {
   "nav.label": "Other versions of the portfolio",
   "nav.classic": "Classic version",
   "nav.game": "Game version",
+  "nav.hobbys": "Hobbies",
   "libre.entrer": "Explore freely",
   "libre.retour": "Back to the tour",
   "libre.clavier": "<kbd>WASD</kbd> or arrows to walk · <kbd>Shift</kbd> to run · <kbd>Space</kbd> to jump · drag to look around · <kbd>E</kbd> to talk · <kbd>Esc</kbd> to go back",

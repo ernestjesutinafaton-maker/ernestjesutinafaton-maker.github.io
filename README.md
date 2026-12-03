@@ -4,14 +4,19 @@
 
 Portfolio et blog d'Ernest Afaton, en trois versions :
 
-- **le portfolio classique**, en page d'accueil : tout le parcours sur une seule page (projets, compétences, formation, certifications) ;
+- **le portfolio classique**, en page d'accueil : tout le parcours sur une seule page (fiche de présentation, projets,
+  compétences, formation, certifications), avec un menu en onglets et des sections à déplier pour les détails. C'est un
+  site à part entière : les autres versions n'y apparaissent que sous forme de cartes, dans la section « Ailleurs » ;
 - **la version immersive**, sous `/3d/` : un royaume fortifié sur une île volante, modélisé et éclairé dans **Blender**.
   Visite guidée au défilement (chaque lieu est un chapitre du parcours), ou mode libre pour entrer dans les bâtiments et
   parler aux habitants, avec les autres visiteurs en temps réel ;
 - **la version jeu**, sous `/jeu/` : une île en 3D où chaque bâtiment est une section. Le visiteur gagne de l'XP,
   monte de rang, affronte des boss et débloque des succès en explorant et en lisant le Journal (blog).
 
-Les trois versions existent en français et en anglais (bouton FR / EN, ou `?lang=en` dans l'adresse).
+Et une page à part pour mes loisirs, sous `/hobbys/` : **Échec et Abyme**, une chute sans fin dans un échiquier
+(voir plus bas).
+
+Les trois versions et la page des loisirs existent en français et en anglais (bouton FR / EN, ou `?lang=en` dans l'adresse).
 
 **Portfolio :** https://ernestjesutinafaton-maker.github.io · **Royaume en 3D :** https://ernestjesutinafaton-maker.github.io/3d/ · **Jeu :** https://ernestjesutinafaton-maker.github.io/jeu/
 
@@ -25,7 +30,7 @@ Les trois versions existent en français et en anglais (bouton FR / EN, ou `?lan
 
 | Portfolio classique (`/`) | Version jeu (`/jeu/`) |
 |---|---|
-| [![La page d'accueil : présentation, boutons pour jouer ou voir les projets, lien vers la version 3D](docs/apercu-accueil.jpg)](https://ernestjesutinafaton-maker.github.io/) | [![Le Château, au centre de l'île : le panneau « À propos » ouvert à droite, le niveau en cours à gauche](docs/apercu.png)](https://ernestjesutinafaton-maker.github.io/jeu/) |
+| [![La page d'accueil : la fiche de présentation (recherche, formation, langues, contact) et quelques chiffres](docs/apercu-accueil.jpg)](https://ernestjesutinafaton-maker.github.io/) | [![Le Château, au centre de l'île : le panneau « À propos » ouvert à droite, le niveau en cours à gauche](docs/apercu.png)](https://ernestjesutinafaton-maker.github.io/jeu/) |
 
 > **In English:** my portfolio and blog. The home page is a classic one-page resume; the immersive version
 > ([/3d/](https://ernestjesutinafaton-maker.github.io/3d/?lang=en)) is a walled kingdom on a floating island, modeled by a
@@ -172,6 +177,33 @@ blender -b tools/blender/out/ile_cuite.blend --python tools/blender/ile.py -- --
 
 La cuisson n'est pas lancée par GitHub Actions (pas de Blender ni de carte graphique sur le serveur) : le modèle et les
 textures générés sont enregistrés dans le dépôt, sous `wwwroot/3d/assets/`.
+
+## Les loisirs : Échec et Abyme (`/hobbys/`)
+
+Je joue aux échecs et j'aime les jeux de réflexion. La page `/hobbys/` est une chute sans fin dans un échiquier :
+chaque case vide contient un échiquier plus petit, qui en contient un autre. On descend à la molette, au doigt ou
+avec les flèches, et la chute s'arrête à sept « cases » :
+
+1. le début (les loisirs) ;
+2. **mon échiquier** : mes classements, records et résultats, en direct de l'[API publique de Chess.com](https://www.chess.com/news/view/published-data-api) ;
+3. **mes ouvertures** : calculées à partir de mes parties du mois, avec la courbe du classement et ma dernière partie à rejouer ;
+4. **le problème du jour** de Chess.com, à résoudre sur l'échiquier (un mat en 2 de secours si l'API ne répond pas) ;
+5. **les huit dames** (92 solutions, retenues d'une visite à l'autre) ;
+6. **le tour du cavalier**, avec la règle de Warnsdorff en indice ;
+7. **le mat** : chaque étage de la chute était un coup de la partie de l'Opéra (Morphy, Paris 1858).
+
+| Fichier (`src/ErnestWorld/wwwroot/hobbys/`) | Rôle |
+|---|---|
+| `index.html`, `hobbys.css`, `hobbys.js` | La page, son style, la chute (gestes, arrêts, instruments, tiroirs) |
+| `moteur/descente.js` | Le shader WebGL2 : l'échiquier emboîté calculé pixel par pixel, sans couture d'un étage à l'autre |
+| `moteur/plateau.js`, `moteur/pieces.js` | Les échiquiers des tiroirs (clic, glisser-déposer, clavier) et le jeu de pièces dessiné pour le site |
+| `moteur/chesscom.js`, `moteur/probleme.js` | Mes statistiques et mes parties, le problème du jour |
+| `moteur/casse-tetes.js` | Les huit dames et le tour du cavalier |
+| `moteur/son.js`, `moteur/textes.js` | Les sons (synthétisés) et la traduction anglaise |
+| `lib/chess/` | [chess.js](https://github.com/jhlywa/chess.js) 1.4.0 (règles des échecs, licence BSD) |
+
+Le profil Chess.com affiché est réglé dans `moteur/chesscom.js` (`JOUEUR`). Sans WebGL2, les cases restent
+toutes accessibles sur un fond fixe. `#huit-dames`, `#probleme-du-jour`… dans l'adresse mènent directement à une case.
 
 ## Lancer le site en local
 
