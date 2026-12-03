@@ -264,7 +264,7 @@
 
     "more.eyebrow": "07 · Elsewhere",
     "more.title": "Other ways to <em>discover</em> me.",
-    "more.sub": "Two separate sites, each with its own world: a 3D version and a game version of this portfolio.",
+    "more.sub": "Three separate sites, each with its own world: a 3D version and a game version of this portfolio, and a page about my love of chess.",
     "v3d.alt": "The 3D kingdom seen from the sky at sunset",
     "v3d.meta": "3D version · Blender and Three.js",
     "v3d.title": "The <em>3D</em> kingdom",
@@ -276,6 +276,11 @@
     "game.img": "site/ile-en.webp",
     "vjeu.text": "16 places to explore, 5 bosses to fight with questions about my projects, 16 achievements to unlock.",
     "gameSec.cta": "Play",
+    "hob.alt": "Chessboards nested inside the squares of a bigger chessboard, endlessly",
+    "hob.meta": "Hobbies · WebGL and the Chess.com API",
+    "hob.name": "Check and <em>Abyss</em>",
+    "hob.text": "I play chess and I love thinking games. An endless fall into a chessboard: my Chess.com games live, the daily puzzle, the eight queens and the knight's tour.",
+    "hob.cta": "Fall in",
 
     "contact.eyebrow": "08 · Contact",
     "contact.title": "Have an internship to offer? <em>Let's talk.</em>",
@@ -286,6 +291,7 @@
     "footer.cv": "Resume (PDF)",
     "footer.play": "Game version",
     "footer.3d": "3D version",
+    "footer.hobbies": "Hobbies",
     "footer.journal": "Journal",
     "footer.source": "Source code",
     "footer.top": "Back to top"
