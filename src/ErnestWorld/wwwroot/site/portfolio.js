@@ -12,46 +12,32 @@
 
   var EN = {
     "meta.title": "Ernest Afaton · Developer portfolio",
-    "meta.description": "Portfolio of Ernest Afaton, second-year Computer Science Bachelor's student at EPSI Lyon (France): web and mobile apps, systems and networks, IoT. Looking for a 4 to 5 week internship. Includes a 3D game version.",
+    "meta.description": "Portfolio of Ernest Afaton, second-year Computer Science Bachelor's student at EPSI Lyon (France): web and mobile apps, systems and networks, IoT. Looking for a 4 to 5 week internship.",
 
     "skip": "Skip to content",
     "logo.label": "Back to the top of the page",
+    "logo.sub": "Portfolio · Lyon",
     "nav.label": "Main navigation",
+    "nav.home": "Home",
     "nav.about": "About",
     "nav.skills": "Skills",
     "nav.projects": "Projects",
+    "nav.path": "Background",
     "nav.certs": "Certifications",
     "nav.journal": "Journal",
+    "nav.elsewhere": "Elsewhere",
     "nav.contact": "Contact",
     "theme.label": "Switch theme",
-    "header.play": "Play",
-    "header.3d": "3D kingdom",
-    "menu.label": "Open the menu",
+    "header.3d": "3D version",
     "cv.label": "Open my resume (PDF)",
     "cv.btn": "My resume (PDF)",
 
+    "hero.card": "Profile",
     "hero.status": "Available for a 4 to 5 week internship",
     "hero.hello": "Hi, I'm",
     "hero.role": "Web and mobile developer · Systems and networks · IoT",
-    "hero.lead": "Second-year Computer Science Bachelor's student at EPSI Lyon, France. I build complete apps, set up infrastructure and prototype connected devices. My portfolio can also be visited in 3D, like a film, and played as a game.",
-    "hero.play": "Play my portfolio",
-    "hero.projects": "See my projects",
-    "hero.new3dBadge": "New",
-    "hero.new3d": "The 3D kingdom, modeled in Blender",
-    "hero.enter3d": "Enter the 3D kingdom",
-    "hero.card3dMeta": "Cinematic version · Blender",
-    "hero.card3dTitle": "The 3D kingdom",
-    "hero.card3dText": "A guided tour as you scroll, or a free walk: enter the buildings, talk to the townsfolk, meet the other visitors live.",
-    "hero.card3dCta": "Start the tour",
-    "versions.eyebrow": "Beyond this page",
-    "versions.title": "Two other ways to <em>discover</em> my journey.",
-    "v3d.alt": "The 3D kingdom seen from the sky at sunset",
-    "v3d.meta": "Cinematic version · Blender and Three.js",
-    "v3d.title": "The 3D kingdom",
-    "v3d.text": "A walled kingdom on a floating island, modeled and lit in Blender. Follow the guided tour by scrolling, or walk around freely: every building opens, and the townsfolk talk about my projects.",
-    "v3d.cta": "Enter the kingdom",
-    "vjeu.meta": "Game version · C# and Blazor",
-    "vjeu.text": "16 places to explore, 5 bosses to fight with questions about my projects, 16 achievements to unlock, and a lighthouse where you can hire me at the end of the adventure.",
+    "hero.lead": "Second-year Computer Science Bachelor's student at EPSI Lyon, France. I build complete apps, set up infrastructure and prototype connected devices.",
+    "hero.contact": "Contact me",
     "stats.label": "A few numbers",
     "stats.projects": "projects",
     "stats.certs": "certificates earned",
@@ -60,40 +46,23 @@
     "stats.nasNum": "99.9%",
     "stats.nas": "NAS uptime during my internship",
 
-    "game.cardLabel": "Play my portfolio: open the 3D island",
-    "game.name": "Ernest's World",
-    "game.badge": "game version",
-    "game.alt": "The 3D island of Ernest's portfolio, seen from above",
-    "game.img": "site/ile-en.webp",
-    "game.caption": "My portfolio is also a game",
-    "game.places": "16 places",
-    "game.bosses": "5 bosses",
-    "game.questions": "49 questions",
-    "game.achievements": "16 achievements",
-    "toast.ach": "Achievement unlocked",
-    "toast.achText": "Cartographer · +40 XP",
-    "toast.boss": "Boss awakened",
-    "toast.bossText": "The Technical Debt Dragon",
-
-    "gameSec.eyebrow": "Ernest's World",
-    "gameSec.title": "Rather explore than read?",
-    "gameSec.sub": "Everything on this page also exists as a game, written in C# with Blazor and Three.js.",
-    "step1.title": "Explore the island",
-    "step1.text": "16 buildings: each place is a project, a skill or a step of my journey.",
-    "step2.title": "Fight 5 bosses",
-    "step2.text": "Questions about my projects and about code, with hearts, combos and critical hits.",
-    "step3.title": "Unlock the final quest",
-    "step3.text": "16 achievements, 8 ranks to earn, and a lighthouse where you can recruit me at the end.",
-    "gameSec.cta": "Start the game",
-    "gameSec.note": "No sign-up · works on desktop and mobile · progress saved in your browser",
-
     "about.eyebrow": "01 · About",
-    "about.title": "Understand how things work, then build them.",
+    "about.title": "Understand how things work, then <em>build</em> them.",
+    "about.workT": "How I work",
+    "about.work": "Curious, thorough and independent. I was <strong>Scrum Master</strong> on 4 team projects, and I write about what I build in my Journal.",
+    "about.seekT": "What I'm looking for",
+    "about.seek": "A <strong>4 to 5 week internship</strong> in software development or systems and networks. I speak French (native) and English (B2).",
+    "about.loveT": "What I love",
+    "about.love1": "Chess",
+    "about.love2": "Football",
+    "about.love3": "3D printing",
+    "about.love4": "AI",
+    "about.chess": "Challenge me at chess",
+    "facts.seekLong": "A 4 to 5 week internship, in software development or systems and networks",
     "about.p1": "I'm in the second year of a Computer Science Bachelor's at EPSI Lyon, in the <strong>software design and development</strong> track, and I'm also preparing the <strong>BTS SIO, SLAM option</strong> (a French national IT diploma, 2027 exams).",
     "about.p2": "I have built several complete apps on my own (web, mobile, SaaS), and during my internship I developed a business platform and deployed a full system infrastructure by myself.",
     "about.p3": "I like going down the layers: from a PHP framework written without any library to a containerized NAS server reachable from anywhere. I'm looking for an internship to put these skills to work for a team.",
     "facts.label": "At a glance",
-    "facts.title": "At a glance",
     "facts.edu": "Education",
     "facts.eduV": "CS Bachelor's, year 2 · EPSI Lyon",
     "facts.track": "Track",
@@ -101,7 +70,6 @@
     "facts.dipl": "Diploma",
     "facts.diplV": "BTS SIO SLAM · 2027 exams",
     "facts.seek": "Looking for",
-    "facts.seekV": "A 4 to 5 week internship",
     "facts.lang": "Languages",
     "facts.langV": "French (native) · English (B2)",
     "facts.city": "City",
@@ -133,6 +101,13 @@
     "exp.l1": "<strong>InfraHub</strong>, built in 2 weeks: a ticketing platform for students, with role-based access control and automatic incident escalation.",
     "exp.l2": "<strong>Self-hosted NAS</strong> designed, deployed and run on my own, with <strong>99.9%</strong> measured uptime.",
     "exp.l3": "<strong>Scrum Master</strong> on 4 team projects.",
+    "exp.org": "MyDil · Digital Innovation Lab · first-year internship",
+    "exp.nasT": "The NAS, step by step",
+    "exp.nas1": "<strong>OpenMediaVault</strong>, a Linux distribution built for network storage: disks, shares and users managed from a web interface.",
+    "exp.nas2": "One <strong>Docker container</strong> per service, described in a Docker Compose file: each service can be updated or redeployed without touching the others.",
+    "exp.nas3": "<strong>Nextcloud</strong> as a private cloud: files reachable from a browser or a phone, while the data stays on the machine.",
+    "exp.nas4": "<strong>Tailscale</strong> (WireGuard) for remote access: an encrypted private network, without opening a single port on the router.",
+    "exp.nasRead": "Read the full article (FR)",
 
     "proj.eyebrow": "04 · Projects",
     "proj.title": "What I've built.",
@@ -140,6 +115,28 @@
     "proj.all": "All",
     "proj.perso": "Personal",
     "proj.school": "School",
+    "proj.prev": "Previous project",
+    "proj.next": "Next project",
+    "proj.list": "List of projects, scroll to browse",
+    "proj.hint": "Swipe, scroll or use the arrows to browse the projects.",
+    "p.more": "More details",
+    "p.article": "Read the article (FR)",
+    "p.ecopayM1": "Families pay with Mobile Money.",
+    "p.ecopayM2": "Automatic reminders to parents.",
+    "p.ecopayM3": "Balance tracking and exports for the school office.",
+    "p.boutikM1": "Every device keeps its own database (SQLite): the interface never depends on the network.",
+    "p.boutikM2": "PowerSync sends the sales to Supabase (PostgreSQL) as soon as the connection is back.",
+    "p.boutikM3": "Receipt printing and credit tracking for each customer.",
+    "p.boutikM4": "Expo for Android and iPhone, Tauri for desktop, tests with Vitest.",
+    "p.worldM1": "16 places to explore, 5 bosses to fight with questions about my projects, 16 achievements to unlock.",
+    "p.worldM2": "The game rules (battles, bosses, questions) are a C# library tested with xUnit.",
+    "p.cascadeM1": "32 visual challenges and 8 arena bots, from 820 to 2,280 Elo.",
+    "p.cascadeM2": "XP, Elo ranks, badges, a daily challenge, an online lobby and a leaderboard.",
+    "p.readmeM1": "One command to generate the file.",
+    "p.readmeM2": "It regenerates without losing what was written by hand.",
+    "p.hiveM1": "A character and a house on a shared map.",
+    "p.hiveM2": "AI assistants with a role, rules and a budget.",
+    "p.hiveM3": "Agile-style teamwork, with human approval.",
     "p.ecopayPill": "In testing · 5 testers",
     "p.ecopay": "A SaaS platform that manages and collects school fees for private schools in West Africa (7 countries), with Mobile Money payments and automatic reminders to parents.",
     "p.site": "Visit the site",
@@ -148,7 +145,7 @@
     "p.boutikPill": "In testing · 4 shops",
     "p.boutik": "Checkout, stock and credit sales for small shops, on Android, iPhone and desktop. Works offline and syncs automatically as soon as the network is back.",
     "p.worldKind": "3D game · C#",
-    "p.worldPill": "This site",
+    "p.worldPill": "Live",
     "p.worldName": "Ernest's World",
     "p.world": "The game version of this portfolio: a 3D island with 16 places, 5 bosses, a blog and a newsletter.",
     "p.play": "Play",
@@ -206,6 +203,12 @@
     "edu.m3t": "Active Directory, HSRP / VRRP high availability, Squid proxy, incident management with GLPI",
     "edu.m4": "Cross-disciplinary",
     "edu.m4t": "Management, technical English, IoT workshop",
+    "edu.btsT": "The BTS SIO SLAM exams",
+    "edu.bts1": "Application design and development",
+    "edu.bts2": "IT service support and delivery",
+    "edu.bts3": "Cybersecurity of IT services",
+    "edu.bts4": "Mathematics for computer science",
+    "edu.bts5": "Economics, law and management",
 
     "certs.title": "Certifications and awards",
     "certs.sub": "10 certificates earned in November 2026, each one verifiable in one click, then my awards and diplomas.",
@@ -218,6 +221,9 @@
     "certs.linkedin": "See the certificates on LinkedIn",
     "cert.id": "ID",
     "cg.anth": "6 certificates earned · AI, agents and developer tools · November 2026",
+    "cg.n6": "6 certificates",
+    "cg.n4": "4 certificates",
+    "cg.n3": "3 items",
     "ca.api": "Building applications with the Claude API.",
     "ca.code": "Coding with Claude Code, Anthropic's coding assistant.",
     "ca.mcp": "MCP: the protocol that connects AI models to tools and data.",
@@ -256,8 +262,23 @@
     "blog.loading": "Loading articles…",
     "blog.all": "All articles",
 
-    "contact.eyebrow": "07 · Contact",
-    "contact.title": "Have an internship to offer?<br><span class=\"gradient-text\">Let's talk.</span>",
+    "more.eyebrow": "07 · Elsewhere",
+    "more.title": "Other ways to <em>discover</em> me.",
+    "more.sub": "Two separate sites, each with its own world: a 3D version and a game version of this portfolio.",
+    "v3d.alt": "The 3D kingdom seen from the sky at sunset",
+    "v3d.meta": "3D version · Blender and Three.js",
+    "v3d.title": "The <em>3D</em> kingdom",
+    "v3d.text": "A walled kingdom on a floating island, modeled and lit in Blender. A guided tour as you scroll, or a free walk through the buildings.",
+    "v3d.cta": "Visit",
+    "vjeu.meta": "Game version · C# and Blazor",
+    "game.name": "Ernest's World",
+    "game.alt": "The 3D island of Ernest's portfolio, seen from above",
+    "game.img": "site/ile-en.webp",
+    "vjeu.text": "16 places to explore, 5 bosses to fight with questions about my projects, 16 achievements to unlock.",
+    "gameSec.cta": "Play",
+
+    "contact.eyebrow": "08 · Contact",
+    "contact.title": "Have an internship to offer? <em>Let's talk.</em>",
     "contact.text": "I'm looking for a 4 to 5 week internship in software development or systems and networks. The easiest way to reach me is by email or on LinkedIn.",
     "contact.mail": "Send an email",
     "contact.copy": "Copy",
@@ -327,9 +348,6 @@
       button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === current ? "true" : "false");
     });
 
-    var menuToggle = document.getElementById("menu-toggle");
-    if (menuToggle) menuToggle.setAttribute("aria-label", menuToggle.getAttribute("aria-expanded") === "true" ? t("menuClose") : t("menuOpen"));
-
     renderPosts();
   }
 
@@ -351,48 +369,60 @@
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", next === "light" ? "#f8f6f1" : "#0b0a12");
+      if (meta) meta.setAttribute("content", next === "light" ? "#f3eee5" : "#12100e");
       try { localStorage.setItem("theme", next); } catch (e) { /* navigation privée */ }
     });
   }
 
-  /* -------------------------------------------------------------- menu */
+  /* ------------------------------------- menu : l'onglet de la section lue */
 
-  var menu = document.getElementById("menu");
-  var menuToggle = document.getElementById("menu-toggle");
+  var menuList = document.querySelector(".nav ul");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#']"));
+  // La formation n'a pas d'onglet à elle : elle fait partie du « Parcours », avec l'expérience
+  var alias = { formation: "experience" };
+  var certs = document.getElementById("certifications");
 
-  function setMenu(open) {
-    if (!menu || !menuToggle) return;
-    menu.classList.toggle("is-open", open);
-    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    menuToggle.setAttribute("aria-label", open ? t("menuClose") : t("menuOpen"));
+  function setCurrent(id) {
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("is-current", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      // Sur téléphone, les onglets défilent : on garde l'onglet actif visible
+      if (on && menuList && menuList.scrollWidth > menuList.clientWidth) {
+        menuList.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: "smooth" });
+      }
+    });
   }
 
-  if (menuToggle) menuToggle.addEventListener("click", function () { setMenu(!menu.classList.contains("is-open")); });
-  if (menu) menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-
-  /* ----------------------------------------------- en-tête et lien actif */
-
-  var header = document.querySelector(".site-header");
-  function onScroll() { if (header) header.classList.toggle("is-scrolled", window.scrollY > 8); }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#']"));
   if ("IntersectionObserver" in window && navLinks.length) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var id = entry.target.id === "formation" ? "certifications" : entry.target.id;
-        navLinks.forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + id); });
+        if (entry.isIntersecting) setCurrent(alias[entry.target.id] || entry.target.id);
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["apropos", "competences", "projets", "formation", "journal", "contact"].forEach(function (id) {
+    ["accueil", "apropos", "competences", "experience", "projets", "formation", "journal", "ailleurs", "contact"].forEach(function (id) {
       var section = document.getElementById(id);
       if (section) spy.observe(section);
     });
+    // Les certifications sont dans la formation, mais ont leur propre onglet : on l'allume en les lisant
+    var certsZone = certs && certs.parentNode;
+    if (certs) {
+      var certsSpy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting) setCurrent("certifications"); });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      certsSpy.observe(certs);
+      if (certsZone) certsZone.querySelectorAll(".cert-group, .certs-more").forEach(function (el) { certsSpy.observe(el); });
+    }
   }
+
+  /* ----------------------------------------------- sections dépliantes */
+
+  // Ce qui apparaît en dépliant une section s'affiche tout de suite, sans attendre l'animation au défilement
+  document.querySelectorAll("details").forEach(function (box) {
+    box.addEventListener("toggle", function () {
+      if (box.open) box.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
+    });
+  });
 
   /* -------------------------------------------------- apparition douce */
 
@@ -424,8 +454,67 @@
         card.hidden = !show;
         if (show) card.classList.add("is-visible");
       });
+      if (track) track.scrollLeft = 0;
+      updateCarousel();
     });
   });
+
+  /* ------------------------------------------- carrousel des projets */
+
+  var track = document.getElementById("projets-liste");
+  var prevButton = document.getElementById("projet-prec");
+  var nextButton = document.getElementById("projet-suiv");
+  var currentOut = document.getElementById("projet-courant");
+  var totalOut = document.getElementById("projet-total");
+  var bar = document.getElementById("projet-barre");
+
+  function visibleCards() {
+    return track ? Array.prototype.filter.call(track.children, function (card) { return !card.hidden; }) : [];
+  }
+
+  // Le pas d'un défilement : la largeur d'une carte et de l'espace qui la suit
+  function cardStep() {
+    var cards = visibleCards();
+    return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function updateCarousel() {
+    if (!track) return;
+    var cards = visibleCards();
+    var max = track.scrollWidth - track.clientWidth;
+    var atEnd = track.scrollLeft >= max - 2;
+    var index = atEnd ? cards.length : Math.round(track.scrollLeft / Math.max(1, cardStep())) + 1;
+    if (currentOut) currentOut.textContent = pad(Math.max(1, Math.min(cards.length, index)));
+    if (totalOut) totalOut.textContent = pad(cards.length);
+    if (prevButton) prevButton.disabled = track.scrollLeft <= 2;
+    if (nextButton) nextButton.disabled = atEnd;
+    // La barre montre la part des projets déjà vue
+    if (bar) bar.style.width = (track.scrollWidth > 0 ? Math.min(100, (track.scrollLeft + track.clientWidth) / track.scrollWidth * 100) : 100) + "%";
+  }
+
+  if (track) {
+    var frame = 0;
+    track.addEventListener("scroll", function () {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateCarousel);
+    }, { passive: true });
+    window.addEventListener("resize", updateCarousel);
+    if (prevButton) prevButton.addEventListener("click", function () { track.scrollBy({ left: -cardStep(), behavior: "smooth" }); });
+    if (nextButton) nextButton.addEventListener("click", function () { track.scrollBy({ left: cardStep(), behavior: "smooth" }); });
+
+    // Les cartes hors de l'écran (à droite) apparaissent avec le carrousel, pas une à une
+    if ("IntersectionObserver" in window) {
+      var showCards = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        Array.prototype.forEach.call(track.children, function (card) { card.classList.add("is-visible"); });
+        showCards.disconnect();
+      }, { rootMargin: "0px 0px -8% 0px" });
+      showCards.observe(track);
+    }
+    updateCarousel();
+  }
 
   /* ------------------------------------------------------- copie email */
 
