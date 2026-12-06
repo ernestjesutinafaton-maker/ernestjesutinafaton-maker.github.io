@@ -20,7 +20,7 @@
   --accent-text: #ff4d5a;
   --on-accent: #fff;
   --soft: #d0d0d0;
-  --green: #2cff7a;
+  --green: #fafafa;
   --glow: color-mix(in srgb, var(--accent) 55%, transparent);
   --radius: 6px;
   --head: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
@@ -43,7 +43,7 @@
   --accent: #e8132a;
   --accent-text: #d00f26;
   --soft: #444;
-  --green: #00a84f;
+  --green: #111;
   --glow: color-mix(in srgb, var(--accent) 30%, transparent);
   color-scheme: light;
 }
@@ -315,10 +315,6 @@ button { font: inherit; }
 }
 .projects::-webkit-scrollbar { display: none; }
 .project { display: flex; flex-direction: column; gap: 12px; padding: 24px; scroll-snap-align: start; counter-increment: projet; }
-.project::before {
-  content: counter(projet, decimal-leading-zero);
-  margin-bottom: 4px; color: var(--accent-text); font: italic 400 2.6rem/1 var(--head); letter-spacing: -0.02em;
-}
 .project[hidden] { display: none; }
 .project-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; }
 .project-kind { color: var(--ink-3); font: 400 11.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -588,10 +584,6 @@ em { font-style: normal; }
 
 /* Accueil : la fiche devant les montagnes, la lune et le personnage */
 .fiche { position: relative; overflow: hidden; border-radius: 10px; background: #000; isolation: isolate; }
-.fiche::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 26%), linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .55) 38%, rgba(0, 0, 0, 0) 66%), url("img/hero.webp") right 0 top -100px / auto 80% no-repeat;
-}
 .fiche-haut { border-bottom-color: rgba(255, 255, 255, .12); background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .nom { font: 400 clamp(5rem, 14vw, 12.5rem)/0.82 var(--head); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink); }
 .nom em { color: transparent; -webkit-text-stroke: 2px var(--ink); text-shadow: none; }
@@ -619,13 +611,9 @@ em { font-style: normal; }
 .contact-card { border-radius: 10px; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 62%), var(--surface); }
 :root[data-theme="light"] .contact-card { background: var(--surface); }
 
-/* Projets : chaque carte est un personnage (image en noir et blanc, une zone vive, halo) */
-.project { --c: var(--accent); position: relative; overflow: hidden; }
-.project::before {
-  content: ""; display: block; flex-shrink: 0; height: 210px; margin: -24px -24px 6px; padding: 0;
-  background: linear-gradient(0deg, var(--surface) 0%, transparent 45%), var(--art, none) center / cover no-repeat, #000;
-  border-bottom: 1px solid var(--line); color: inherit; font: inherit;
-}
+/* Projets : cartes sobres, numérotées, sans image */
+.project { --c: var(--ink); position: relative; overflow: hidden; }
+.project::before { content: none; display: none; }
 .project::after {
   content: counter(projet, decimal-leading-zero); position: absolute; top: 14px; left: 18px;
   color: var(--c); font: 400 13px/1 var(--mono); letter-spacing: 0.14em; text-shadow: 0 0 12px var(--c);
@@ -634,34 +622,18 @@ em { font-style: normal; }
 .project .project-links a:hover { border-color: var(--c); color: var(--c); }
 .project .plus > summary, .project .plus-corps li::marker { color: var(--c); }
 .project-kind { color: var(--c); text-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent); }
-.project:nth-child(1)  { --art: url("img/perso-07.webp"); --c: #ff2a3a; }
-.project:nth-child(2)  { --art: url("img/perso-04.webp"); --c: #ff4fd0; }
-.project:nth-child(3)  { --art: url("img/perso-05.webp"); --c: #00e5ff; }
-.project:nth-child(4)  { --art: url("img/perso-06.webp"); --c: #3d7bff; }
-.project:nth-child(5)  { --art: url("img/perso-03.webp"); --c: #2cff7a; }
-.project:nth-child(6)  { --art: url("img/perso-01.webp"); --c: #2e9bff; }
-.project:nth-child(7)  { --art: url("img/perso-02.webp"); --c: #ff2a3a; }
-.project:nth-child(8)  { --art: url("img/amb-shadow.webp"); --c: #00e5ff; }
-.project:nth-child(9)  { --art: url("img/amb-nas.webp"); --c: #2cff7a; }
-.project:nth-child(10) { --art: url("img/amb-reseaux.webp"); --c: #3d7bff; }
-.project:nth-child(11) { --art: url("img/amb-nfc.webp"); --c: #00e5ff; }
-.project:nth-child(12) { --art: url("img/amb-wonka.webp"); --c: #ffb000; }
-.project:nth-child(13) { --art: url("img/amb-todo.webp"); --c: #ff4fd0; }
-.project:nth-child(14) { --art: url("img/amb-agenda.webp"); --c: #b6ff00; }
-.project:nth-child(15) { --art: url("img/amb-budget.webp"); --c: #3d7bff; }
-.project:nth-child(16) { --art: url("img/amb-rpg.webp"); --c: #ff2a3a; }
 .project .pill-live, .project .pill-game { color: var(--c); border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); box-shadow: 0 0 14px -4px var(--c); }
 :root[data-theme="light"] .project h3, :root[data-theme="light"] .project > p { color: var(--ink); }
 
 @media (max-width: 920px) {
-  .fiche::before {
-    inset: 0 0 auto 0; height: 560px;
-    background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 45%), url("img/hero.webp") right -70px top 0 / auto 100% no-repeat;
-  }
-  .fiche-grille { min-height: 0; padding-top: 330px; }
+  .fiche-grille { min-height: 0; }
   .nom { font-size: clamp(4.6rem, 22vw, 9rem); }
 }
 
 /* Thème clair : la bande de chiffres reste sur fond sombre, donc texte clair */
 :root[data-theme="light"] .stats strong { color: #fafafa; }
 :root[data-theme="light"] .stats span { color: #9a9a9a; }
+
+/* Noir et blanc strict : le rouge reste le seul accent */
+.fiche-grille { min-height: 0; padding-top: 72px; }
+.project { padding-top: 46px; }
