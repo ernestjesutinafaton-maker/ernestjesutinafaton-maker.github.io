@@ -653,4 +653,15 @@ em { font-style: normal; }
 .project .pill-live, .project .pill-game { color: var(--c); border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); box-shadow: 0 0 14px -4px var(--c); }
 :root[data-theme="light"] .project h3, :root[data-theme="light"] .project > p { color: var(--ink); }
 
-@media (max-width: 920px) { .fiche::before { background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .7) 55%, rgba(0, 0, 0, .25) 100%), url("img/hero.webp") 70% top / cover no-repeat; } }
+@media (max-width: 920px) {
+  .fiche::before {
+    inset: 0 0 auto 0; height: 560px;
+    background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 45%), url("img/hero.webp") right -70px top 0 / auto 100% no-repeat;
+  }
+  .fiche-grille { min-height: 0; padding-top: 330px; }
+  .nom { font-size: clamp(4.6rem, 22vw, 9rem); }
+}
+
+/* Thème clair : la bande de chiffres reste sur fond sombre, donc texte clair */
+:root[data-theme="light"] .stats strong { color: #fafafa; }
+:root[data-theme="light"] .stats span { color: #9a9a9a; }
