@@ -3,7 +3,7 @@
   PORTFOLIO D'ERNEST AFATON · page d'accueil du site
   Page statique (HTML, CSS, JavaScript) qui s'affiche tout de suite. C'est un site à part entière :
   il ne montre aucune image des autres versions, sauf sur leur carte dans la section « Ailleurs »
-  (le royaume en 3D /3d/, la version jeu /jeu/).
+  (le royaume en 3D /3d/, la version jeu /jeu/, Échec et Abyme /hobbys/).
   Le texte est en français dans la page ; site/portfolio.js le passe en anglais à la demande.
 -->
 <html lang="fr" data-theme="dark">
@@ -41,6 +41,7 @@
       var chemin = location.pathname;
       if (chemin !== "/" && chemin !== "/index.html") {
         if (/^\/3d\/?$/.test(chemin)) { location.replace("/3d/index.html" + location.search + location.hash); return; }
+        if (/^\/hobbys\/?$/.test(chemin)) { location.replace("/hobbys/index.html" + location.search + location.hash); return; }
         location.replace("/jeu/index.html?p=" + encodeURIComponent(chemin.replace(/^\//, "") + location.search) + location.hash);
         return;
       }
@@ -798,7 +799,7 @@
         <header class="section-head reveal">
           <p class="eyebrow" data-i18n="more.eyebrow">07 · Ailleurs</p>
           <h2 id="ailleurs-title" data-i18n="more.title">D'autres façons de me <em>découvrir</em>.</h2>
-          <p class="section-sub" data-i18n="more.sub">Deux sites à part, chacun avec son propre univers : une version 3D et une version jeu de ce portfolio.</p>
+          <p class="section-sub" data-i18n="more.sub">Trois sites à part, chacun avec son propre univers : une version 3D et une version jeu de ce portfolio, et une page sur ma passion pour les échecs.</p>
         </header>
 
         <div class="ailleurs-liste">
@@ -820,6 +821,17 @@
               <span class="ailleurs-desc" data-i18n="vjeu.text">16 lieux à explorer, 5 boss à affronter avec des questions sur mes projets, 16 succès à débloquer.</span>
             </span>
             <span class="btn btn-ghost btn-small"><span data-i18n="gameSec.cta">Jouer</span> <span aria-hidden="true">→</span></span>
+          </a>
+
+          <!-- Échec et Abyme (/hobbys/) : les échecs et les jeux de réflexion, dans une chute sans fin -->
+          <a class="card ailleurs-carte reveal" id="loisirs" href="hobbys/">
+            <span class="ailleurs-image"><img src="hobbys/apercu.webp" width="1200" height="750" alt="Des échiquiers posés dans les cases d'un plus grand échiquier, à l'infini" data-i18n-attr="alt=hob.alt" loading="lazy" decoding="async"></span>
+            <span class="ailleurs-texte">
+              <span class="ailleurs-meta" data-i18n="hob.meta">Loisirs · WebGL et API Chess.com</span>
+              <span class="ailleurs-titre" data-i18n="hob.name">Échec et <em>Abyme</em></span>
+              <span class="ailleurs-desc" data-i18n="hob.text">Je joue aux échecs et j'aime les jeux de réflexion. Une chute sans fin dans un échiquier&nbsp;: mes parties Chess.com en direct, le problème du jour, les huit dames et le tour du cavalier.</span>
+            </span>
+            <span class="btn btn-ghost btn-small"><span data-i18n="hob.cta">Tomber dedans</span> <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
@@ -869,6 +881,7 @@
         <li><a href="CV_Ernest_Afaton.pdf" target="_blank" rel="noopener" data-i18n="footer.cv">CV (PDF)</a></li>
         <li><a href="3d/" data-i18n="footer.3d">Version 3D</a></li>
         <li><a href="jeu/" class="play-link" data-i18n="footer.play">Version jeu</a></li>
+        <li><a href="hobbys/" data-i18n="footer.hobbies">Loisirs</a></li>
         <li><a href="journal" data-i18n="footer.journal">Journal</a></li>
         <li><a href="rss.xml">RSS</a></li>
         <li><a href="https://github.com/ernestjesutinafaton-maker/ernestjesutinafaton-maker.github.io" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a></li>

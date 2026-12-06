@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<!--
+  ÉCHEC ET ABYME · les loisirs d'Ernest Afaton (/hobbys/)
+  Une descente sans fin dans un échiquier : chaque case vide en cache un autre, plus petit, qui en cache
+  un autre. Le dessin est calculé par un shader WebGL2 (moteur/descente.js) ; chaque étage de la chute est
+  un coup de la « partie de l'Opéra » (Morphy, Paris 1858). Les arrêts de la chute (les « cases ») sont de
+  vraies sections HTML, lisibles même sans WebGL. Mes parties viennent en direct de l'API publique de Chess.com.
+  Le texte est en français dans la page ; moteur/textes.js le passe en anglais à la demande.
+-->
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Ernest Afaton · Échec et Abyme</title>
+  <meta name="description" content="Les loisirs d'Ernest Afaton : les échecs et les jeux de réflexion. Une chute sans fin dans un échiquier, mes parties Chess.com en direct, le problème du jour, les huit dames et le tour du cavalier.">
+  <meta name="theme-color" content="#0b0908">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://ernestjesutinafaton-maker.github.io/hobbys/">
+
+  <meta property="og:title" content="Échec et Abyme · les loisirs d'Ernest Afaton">
+  <meta property="og:description" content="Une chute sans fin dans un échiquier : chaque case en cache une autre. Mes parties en direct, le problème du jour, les huit dames, le tour du cavalier.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ernestjesutinafaton-maker.github.io/hobbys/">
+  <meta property="og:image" content="https://ernestjesutinafaton-maker.github.io/hobbys/affiche.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0908'/%3E%3Cpath d='M12 12h20v20H12zM32 32h20v20H32z' fill='%23e6cc86'/%3E%3Cpath d='M32 12h20v20H32zM12 32h20v20H12z' fill='%232a2017'/%3E%3Cpath d='M38 38h8v8h-8z' fill='%230b0908'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Langue choisie avant l'affichage (même réglage que le reste du site : « ernest-lang ») -->
+  <script>
+    (function () {
+      var d = document.documentElement, lang = null;
+      d.classList.add("js");
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        if (q === "fr" || q === "en") { lang = q; localStorage.setItem("ernest-lang", q); }
+        else { var s = localStorage.getItem("ernest-lang"); if (s === "fr" || s === "en") lang = s; }
+      } catch (e) {}
+      if (!lang) lang = /^fr/i.test(navigator.language || "fr") ? "fr" : "en";
+      d.lang = lang;
+      d.setAttribute("data-lang", lang);
+      if (lang === "en") { d.classList.add("i18n-pending"); setTimeout(function () { d.classList.remove("i18n-pending"); }, 2500); }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="hobbys.css">
+  <link rel="modulepreload" href="lib/chess/chess.js">
+  <script type="module" src="hobbys.js"></script>
+</head>
+
+<body>
+  <a class="skip" href="#cases" data-i18n="skip">Aller au contenu</a>
+
+  <!-- La chute (WebGL2), et son repli en CSS si WebGL2 manque -->
+  <canvas id="abyme" aria-hidden="true"></canvas>
+  <div class="repli" aria-hidden="true"></div>
+
+  <!-- ================= PRÉLUDE : la pendule ================= -->
+  <div class="prelude" id="prelude">
+    <div class="pendule" aria-hidden="true">
+      <svg viewBox="0 0 300 200" class="pendule-svg">
+        <defs>
+          <linearGradient id="bois-pendule" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6a4429"/><stop offset="1" stop-color="#2e1c11"/>
+          </linearGradient>
+          <radialGradient id="cadran" cx="0.45" cy="0.4" r="0.7">
+            <stop offset="0" stop-color="#f6eedd"/><stop offset="1" stop-color="#d9ccb0"/>
+          </radialGradient>
+        </defs>
+        <rect class="poussoir poussoir-g" x="72" y="34" width="46" height="22" rx="4"/>
+        <rect class="poussoir poussoir-d" x="182" y="34" width="46" height="22" rx="4"/>
+        <path d="M34 54h232l16 128H18z" fill="url(#bois-pendule)" stroke="rgba(201,162,91,.45)" stroke-width="1.2"/>
+        <path d="M40 60h220" stroke="rgba(255,220,160,.18)" stroke-width="2"/>
+        <g class="cadran cadran-g" transform="translate(95 118)">
+          <circle r="47" fill="#140d08"/>
+          <circle r="42" fill="url(#cadran)"/>
+          <g class="graduations"></g>
+          <path class="drapeau" d="M4 -40l9 3-9 3z" fill="#c94a32"/>
+          <line class="aiguille aiguille-h" x1="0" y1="4" x2="0" y2="-20"/>
+          <line class="aiguille aiguille-m" x1="0" y1="6" x2="0" y2="-33"/>
+          <circle r="2.6" fill="#1c1611"/>
+        </g>
+        <g class="cadran cadran-d" transform="translate(205 118)">
+          <circle r="47" fill="#140d08"/>
+          <circle r="42" fill="url(#cadran)"/>
+          <g class="graduations"></g>
+          <path class="drapeau" d="M4 -40l9 3-9 3z" fill="#c94a32"/>
+          <line class="aiguille aiguille-h" x1="0" y1="4" x2="0" y2="-20"/>
+          <line class="aiguille aiguille-m" x1="0" y1="6" x2="0" y2="-33"/>
+          <circle r="2.6" fill="#1c1611"/>
+        </g>
+        <text x="150" y="176" text-anchor="middle" class="pendule-marque">ÉCHEC · ET · ABYME</text>
+      </svg>
+    </div>
+
+    <h1 class="prelude-titre"><span>Échec</span> <em>et</em> <span>Abyme</span></h1>
+    <p class="prelude-sous" data-i18n="prelude.sous">Une chute sans fin, case après case.</p>
+    <p class="prelude-par"><span data-i18n="prelude.par">Les loisirs de</span> <b>Ernest Afaton</b></p>
+
+    <div class="bobine" aria-hidden="true"><i></i></div>
+    <p class="prelude-etat" id="prelude-etat" aria-live="polite" data-i18n="prelude.etat0">On cire le bois…</p>
+
+    <div class="entree">
+      <button type="button" class="entrer" id="entrer" data-i18n="prelude.entrer">Entrer</button>
+      <p class="entree-geste"><span class="fin" data-i18n="prelude.geste">Clique, ou appuie sur une touche</span><span class="tactile" data-i18n="prelude.gesteTactile">Touche pour entrer</span></p>
+      <button type="button" class="lien-discret" id="entrer-muet" data-i18n="prelude.muet">ou entrer sans le son</button>
+    </div>
+
+    <a class="prelude-retour" href="../" data-i18n="prelude.retour">← Retour au portfolio</a>
+  </div>
+
+  <!-- ================= INSTRUMENTS ================= -->
+  <header class="hud hud-haut">
+    <a class="hud-retour" href="../" data-i18n-attr="aria-label=hud.retourLabel" aria-label="Retour au portfolio d'Ernest Afaton">
+      <span class="hud-retour-fleche" aria-hidden="true">←</span>
+      <span class="hud-retour-texte"><b>Ernest Afaton</b> <span data-i18n="hud.portfolio">Portfolio</span></span>
+    </a>
+    <p class="hud-titre" aria-hidden="true">Échec <em>et</em> Abyme</p>
+    <div class="hud-outils">
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <button type="button" data-set-lang="fr" lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="instrument" id="bouton-son" aria-pressed="false" data-i18n-attr="aria-label=hud.son;title=hud.sonTitre" aria-label="Son" title="Son (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="onde" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="barre-muet" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      </button>
+      <button type="button" class="instrument" data-ouvrir="tiroir-aide" data-i18n-attr="aria-label=hud.aide;title=hud.aideTitre" aria-label="Comment tomber" title="Aide (?)">
+        <span aria-hidden="true">?</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Le rail : où l'on en est dans la partie -->
+  <div class="rail" aria-hidden="true">
+    <span class="rail-ligne"></span>
+    <span class="rail-repere"></span>
+  </div>
+
+  <div class="hud hud-bas">
+    <div class="profondeur" aria-hidden="true">
+      <p class="profondeur-libelle" data-i18n="hud.profondeur">Profondeur</p>
+      <p class="profondeur-chiffre" id="profondeur">0</p>
+      <p class="profondeur-coup" id="coup">—</p>
+    </div>
+    <div class="hud-commandes">
+      <button type="button" class="commande" id="bouton-chute" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="si-pause" d="M8 5.5v13l10.5-6.5z"/><path class="si-lecture" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg>
+        <span class="commande-texte"><span class="si-pause" data-i18n="hud.chute">Chute libre</span><span class="si-lecture" data-i18n="hud.pause">Suspendre</span></span>
+      </button>
+      <button type="button" class="commande" data-ouvrir="tiroir-feuille">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14.5a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M9 8h6M9 11.5h6M9 15h4"/></svg>
+        <span class="commande-texte" data-i18n="hud.feuille">Feuille de partie</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="annonce" id="annonce" aria-live="polite"></p>
+
+  <!-- ================= LES CASES : les arrêts de la chute ================= -->
+  <main id="cases" class="cases" tabindex="-1">
+
+    <section class="case" id="premier-coup" data-case="0" aria-labelledby="c0-titre">
+      <p class="case-sur"><span class="case-num">I</span> <span data-i18n="c0.sur">Les loisirs d'Ernest</span></p>
+      <h2 id="c0-titre" data-i18n="c0.titre">Je joue aux échecs.</h2>
+      <p data-i18n="c0.texte">J'aime les jeux de réflexion, et par-dessus tout les échecs. Sous chaque case vide de cet échiquier, il y en a un autre, plus petit, qui en cache un autre. Descends.</p>
+      <p class="case-geste"><span class="fin" data-i18n="c0.geste">Fais défiler, ou appuie sur ↓</span><span class="tactile" data-i18n="c0.gesteTactile">Glisse vers le haut pour tomber</span></p>
+    </section>
+
+    <section class="case" id="mon-echiquier" data-case="1" aria-labelledby="c1-titre">
+      <p class="case-sur"><span class="case-num">II</span> <span data-i18n="c1.sur">En direct de Chess.com</span></p>
+      <h2 id="c1-titre" data-vivant="c1.titre">Je joue sur Chess.com.</h2>
+      <p data-vivant="c1.texte">Mon classement, mes records et mes résultats, chargés à l'instant depuis mon profil public.</p>
+      <div class="case-actions">
+        <button type="button" class="bouton bouton-plein" data-ouvrir="tiroir-echiquier"><span data-i18n="case.ouvrir">Ouvrir la case</span></button>
+      </div>
+    </section>
+
+    <section class="case" id="mes-ouvertures" data-case="2" aria-labelledby="c2-titre">
+      <p class="case-sur"><span class="case-num">III</span> <span data-i18n="c2.sur">Mes ouvertures</span></p>
+      <h2 id="c2-titre" data-i18n="c2.titre">Les premiers coups en disent long.</h2>
+      <p data-i18n="c2.texte">Les ouvertures que je joue le plus ce mois-ci, calculées à partir de mes vraies parties. Et ma dernière partie, à rejouer coup par coup.</p>
+      <div class="case-actions">
+        <button type="button" class="bouton bouton-plein" data-ouvrir="tiroir-ouvertures"><span data-i18n="case.ouvrir">Ouvrir la case</span></button>
+      </div>
+    </section>
+
+    <section class="case" id="probleme-du-jour" data-case="3" aria-labelledby="c3-titre">
+      <p class="case-sur"><span class="case-num">IV</span> <span data-i18n="c3.sur">Le problème du jour</span></p>
+      <h2 id="c3-titre" data-i18n="c3.titre">À toi de trouver le bon coup.</h2>
+      <p data-i18n="c3.texte">Chaque jour, Chess.com publie un nouveau problème. Le voici sur un vrai échiquier : joue les coups, je te dis si c'est juste.</p>
+      <div class="case-actions">
+        <button type="button" class="bouton bouton-plein" data-ouvrir="tiroir-probleme"><span data-i18n="c3.ouvrir">Résoudre le problème</span></button>
+      </div>
+    </section>
+
+    <section class="case" id="huit-dames" data-case="4" aria-labelledby="c4-titre">
+      <p class="case-sur"><span class="case-num">V</span> <span data-i18n="c4.sur">Un casse-tête de 1848</span></p>
+      <h2 id="c4-titre" data-i18n="c4.titre">Huit dames, et aucune ne menace les autres.</h2>
+      <p data-i18n="c4.texte">Le problème a été posé en 1848 par Max Bezzel, un compositeur d'échecs. Il a 92 solutions. Combien en trouveras-tu ?</p>
+      <div class="case-actions">
+        <button type="button" class="bouton bouton-plein" data-ouvrir="tiroir-dames"><span data-i18n="case.essayer">Essayer</span></button>
+      </div>
+    </section>
+
+    <section class="case" id="tour-du-cavalier" data-case="5" aria-labelledby="c5-titre">
+      <p class="case-sur"><span class="case-num">VI</span> <span data-i18n="c5.sur">Euler s'y est essayé</span></p>
+      <h2 id="c5-titre" data-i18n="c5.titre">64 cases, un cavalier, jamais deux fois la même.</h2>
+      <p data-i18n="c5.texte">Le cavalier doit passer une seule fois sur chaque case. Euler a étudié le problème en 1759, et une règle trouvée en 1823 aide à ne pas rester coincé. Je te la souffle si tu veux.</p>
+      <div class="case-actions">
+        <button type="button" class="bouton bouton-plein" data-ouvrir="tiroir-cavalier"><span data-i18n="case.essayer">Essayer</span></button>
+      </div>
+    </section>
+
+    <section class="case case-fin" id="mat" data-case="6" aria-labelledby="c6-titre">
+      <p class="case-sur"><span class="case-num">VII</span> <span data-vivant="c6.sur">17. Td8#</span></p>
+      <h2 id="c6-titre" data-i18n="c6.titre">Mat.</h2>
+      <p data-i18n="c6.texte">Tu viens de traverser une partie entière. Chaque étage de cette chute était un coup de la « partie de l'Opéra », jouée par Paul Morphy à Paris en 1858, dans une loge, pendant une représentation. Il a gagné en 17 coups.</p>
+      <p class="case-chute" data-i18n="c6.chute">Mais l'échiquier, lui, n'a pas de fond.</p>
+      <div class="case-actions">
+        <a class="bouton bouton-plein" href="https://www.chess.com/member/slazy-corps" target="_blank" rel="noopener"><span data-i18n="c6.defier">Me défier sur Chess.com</span> <span aria-hidden="true">↗</span></a>
+        <button type="button" class="bouton" data-remonter><span aria-hidden="true">↑</span> <span data-i18n="c6.remonter">Remonter à la surface</span></button>
+        <button type="button" class="bouton" data-continuer><span aria-hidden="true">↓</span> <span data-i18n="c6.continuer">Continuer la chute</span></button>
+      </div>
+      <p class="case-liens"><a href="../" data-i18n="c6.portfolio">Portfolio classique</a> · <a href="../3d/" data-i18n="c6.royaume">Le royaume en 3D</a> · <a href="../jeu/" class="lien-jeu" data-i18n="c6.jeu">Version jeu</a></p>
+    </section>
+  </main>
+
+  <!-- ================= LES TIROIRS : ce que chaque case contient ================= -->
+
+  <dialog class="tiroir" id="tiroir-echiquier" aria-labelledby="te-titre">
+    <div class="tiroir-tete">
+      <p class="tiroir-sur"><span class="case-num">II</span> <span data-i18n="c1.sur">En direct de Chess.com</span></p>
+      <h2 id="te-titre" data-i18n="te.titre">Mon échiquier</h2>
+      <button type="button" class="fermer" data-fermer data-i18n-attr="aria-label=fermer" aria-label="Fermer">×</button>
+    </div>
+    <div class="tiroir-corps" id="contenu-echiquier">
+      <p class="chargement" data-i18n="chargement">Chargement…</p>
+    </div>
+  </dialog>
+
+  <dialog class="tiroir" id="tiroir-ouvertures" aria-labelledby="to-titre">
+    <div class="tiroir-tete">
+      <p class="tiroir-sur"><span class="case-num">III</span> <span data-i18n="to.sur">Ce mois-ci</span></p>
+      <h2 id="to-titre" data-i18n="c2.sur">Mes ouvertures</h2>
+      <button type="button" class="fermer" data-fermer data-i18n-attr="aria-label=fermer" aria-label="Fermer">×</button>
+    </div>
+    <div class="tiroir-corps" id="contenu-ouvertures">
+      <p class="chargement" data-i18n="chargement">Chargement…</p>
+    </div>
+  </dialog>
+
+  <dialog class="tiroir" id="tiroir-probleme" aria-labelledby="tp-titre">
+    <div class="tiroir-tete">
+      <p class="tiroir-sur"><span class="case-num">IV</span> <span data-i18n="c3.sur">Le problème du jour</span></p>
+      <h2 id="tp-titre" data-i18n="tp.titre">Trouve le bon coup</h2>
+      <button type="button" class="fermer" data-fermer data-i18n-attr="aria-label=fermer" aria-label="Fermer">×</button>
+    </div>
+    <div class="tiroir-corps" id="contenu-probleme">
+      <p class="chargement" data-i18n="chargement">Chargement…</p>
+    </div>
+  </dialog>
+
+  <dialog class="tiroir" id="tiroir-dames" aria-labelledby="td-titre">
+    <div class="tiroir-tete">
+      <p class="tiroir-sur"><span class="case-num">V</span> <span data-i18n="c4.sur">Un casse-tête de 1848</span></p>
+      <h2 id="td-titre" data-i18n="td.titre">Les huit dames</h2>
+      <button type="button" class="fermer" data-fermer data-i18n-attr="aria-label=fermer" aria-label="Fermer">×</button>
+    </div>
+    <div class="tiroir-corps">
+      <p class="consigne" data-i18n="td.consigne">Pose huit dames sur l'échiquier sans qu'aucune puisse en prendre une autre : pas deux sur la même rangée, la même colonne ou la même diagonale. Touche une case pour poser ou retirer une dame.</p>
+      <div class="plateau-cadre"><div id="plateau-dames"></div></div>
+      <p class="etat" id="etat-dames" aria-live="polite"></p>
+      <div class="boutons">
+        <button type="button" class="bouton" id="dames-indice" data-i18n="indice">Un indice</button>
+        <button type="button" class="bouton" id="dames-effacer" data-i18n="td.effacer">Tout effacer</button>
+      </div>
+      <p class="compteur" id="compteur-dames"></p>
+    </div>
+  </dialog>
+
+  <dialog class="tiroir" id="tiroir-cavalier" aria-labelledby="tc-titre">
+    <div class="tiroir-tete">
+      <p class="tiroir-sur"><span class="case-num">VI</span> <span data-i18n="c5.sur">Euler s'y est essayé</span></p>
+      <h2 id="tc-titre" data-i18n="tc.titre">Le tour du cavalier</h2>
+      <button type="button" class="fermer" data-fermer data-i18n-attr="aria-label=fermer" aria-label="Fermer">×</button>
+    </div>
+    <div class="tiroir-corps">
+      <p class="consigne" data-i18n="tc.consigne">Choisis une case de départ, puis saute de case en case comme un cavalier (en « L »), sans jamais revenir sur une case déjà visitée. Le but : les 64.</p>
+      <div class="plateau-cadre"><div id="plateau-cavalier"></div></div>
+      <p class="etat" id="etat-cavalier" aria-live="polite"></p>
+      <div class="boutons">
+        <button type="button" class="bouton" id="cavalier-indice" data-i18n="tc.indice">La règle de Warnsdorff</button>
+        <button type="button" class="bouton" id="cavalier-annuler" data-i18n="annuler">Annuler un coup</button>
+        <button type="button" class="bouton" id="cavalier-finir" data-i18n="tc.finir">Finir pour moi</button>
+        <button type="button" class="bouton" id="cavalier-recommencer" data-i18n="recommencer">Recommencer</button>
+      </div>
+      <p class="note" data-i18n="tc.note">La règle de Warnsdorff (1823) : sauter vers la case d'où le cavalier aura le moins de sauts possibles ensuite. On garde les cases faciles pour la fin.</p>
+    </div>
+  </dialog>
+
+  <!-- La feuille de partie : le sommaire -->
+  <dialog class="tiroir tiroir-feuille" id="tiroir-feuille" aria-labelledby="tf-titre">
+    <div class="tiroir-tete">
+      <p class="tiroir-sur" data-i18n="tf.sur">Le sommaire</p>
+      <h2 id="tf-titre" data-i18n="hud.feuille">Feuille de partie</h2>
+      <button type="button" class="fermer" data-fermer data-i18n-attr="aria-label=fermer" aria-label="Fermer">×</button>
+    </div>
+    <div class="tiroir-corps">
+      <div class="feuille">
+        <p class="feuille-entete"><span data-i18n="tf.blancs">Blancs : toi</span><span data-i18n="tf.noirs">Noirs : l'échiquier</span></p>
+        <ol class="feuille-coups" id="feuille-coups">
+          <li><a href="#premier-coup" data-aller="0"><span class="fc-num">1.</span> <span data-i18n="c0.titre">Je joue aux échecs.</span> <span class="fc-niv" data-i18n="tf.depart">départ</span></a></li>
+          <li><a href="#mon-echiquier" data-aller="1"><span class="fc-num">2.</span> <span data-i18n="te.titre">Mon échiquier</span> <span class="fc-niv">5</span></a></li>
+          <li><a href="#mes-ouvertures" data-aller="2"><span class="fc-num">3.</span> <span data-i18n="c2.sur">Mes ouvertures</span> <span class="fc-niv">10</span></a></li>
+          <li><a href="#probleme-du-jour" data-aller="3"><span class="fc-num">4.</span> <span data-i18n="c3.sur">Le problème du jour</span> <span class="fc-niv">15</span></a></li>
+          <li><a href="#huit-dames" data-aller="4"><span class="fc-num">5.</span> <span data-i18n="td.titre">Les huit dames</span> <span class="fc-niv">21</span></a></li>
+          <li><a href="#tour-du-cavalier" data-aller="5"><span class="fc-num">6.</span> <span data-i18n="tc.titre">Le tour du cavalier</span> <span class="fc-niv">27</span></a></li>
+          <li><a href="#mat" data-aller="6"><span class="fc-num">7.</span> <span data-i18n="c6.titre">Mat.</span> <span class="fc-niv">33</span></a></li>
+        </ol>
+        <p class="feuille-note" data-i18n="tf.note">Le chiffre à droite est la profondeur de chaque case, en étages.</p>
+      </div>
+      <h3 class="tiroir-h3" data-i18n="tf.ailleurs">Ailleurs sur le site</h3>
+      <ul class="liens-ailleurs">
+        <li><a href="../" data-i18n="c6.portfolio">Portfolio classique</a></li>
+        <li><a href="../3d/" data-i18n="c6.royaume">Le royaume en 3D</a></li>
+        <li><a href="../jeu/" class="lien-jeu" data-i18n="c6.jeu">Version jeu</a></li>
+        <li><a href="https://www.chess.com/member/slazy-corps" target="_blank" rel="noopener"><span data-i18n="tf.profil">Mon profil Chess.com</span> <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- L'aide : comment tomber -->
+  <dialog class="tiroir tiroir-aide" id="tiroir-aide" aria-labelledby="ta-titre">
+    <div class="tiroir-tete">
+      <p class="tiroir-sur" data-i18n="ta.sur">Mode d'emploi</p>
+      <h2 id="ta-titre" data-i18n="ta.titre">Comment tomber</h2>
+      <button type="button" class="fermer" data-fermer data-i18n-attr="aria-label=fermer" aria-label="Fermer">×</button>
+    </div>
+    <div class="tiroir-corps">
+      <dl class="touches">
+        <div><dt><kbd>↓</kbd> <kbd>↑</kbd> <span data-i18n="ta.molette">ou la molette</span></dt><dd data-i18n="ta.descendre">Descendre ou remonter d'une case</dd></div>
+        <div><dt><kbd data-i18n="ta.espace">Espace</kbd></dt><dd data-i18n="ta.chute">Chute libre : la descente continue toute seule</dd></div>
+        <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd data-i18n="ta.vitesse">Tomber plus lentement ou plus vite</dd></div>
+        <div><dt><kbd>1</kbd> … <kbd>7</kbd></dt><dd data-i18n="ta.chiffres">Aller directement à une case</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd data-i18n="ta.feuille">La feuille de partie (le sommaire)</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd data-i18n="ta.son">Couper ou remettre le son</dd></div>
+        <div><dt><kbd data-i18n="ta.echapTouche">Échap</kbd></dt><dd data-i18n="ta.echap">Refermer une case</dd></div>
+      </dl>
+      <p class="note" data-i18n="ta.tactile">Sur un écran tactile : glisse vers le haut pour tomber, vers le bas pour remonter.</p>
+      <h3 class="tiroir-h3" data-i18n="ta.commentTitre">Comment c'est fait</h3>
+      <p data-i18n="ta.comment">L'échiquier est dessiné pixel par pixel par un petit programme qui tourne sur la carte graphique (un shader WebGL2). Chaque case vide contient un échiquier plus petit : en plongeant vers la case d5, on retombe toujours sur le même dessin, un étage plus bas, sans jamais toucher le fond. Chaque étage est une position de la partie de l'Opéra. Les sons sont synthétisés dans le navigateur, et mes parties arrivent en direct de l'API publique de Chess.com.</p>
+      <p class="note"><a href="https://github.com/ernestjesutinafaton-maker/ernestjesutinafaton-maker.github.io/tree/main/src/ErnestWorld/wwwroot/hobbys" target="_blank" rel="noopener"><span data-i18n="ta.code">Le code source</span> <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="sans-js">
+      <h1>Échec et Abyme</h1>
+      <p>Cette page a besoin de JavaScript. Mon profil d'échecs : <a href="https://www.chess.com/member/slazy-corps">chess.com/member/slazy-corps</a> · <a href="../">retour au portfolio</a>.</p>
+    </div>
+  </noscript>
+</body>
+</html>
