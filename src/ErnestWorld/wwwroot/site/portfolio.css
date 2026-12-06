@@ -695,3 +695,14 @@ em { font-style: normal; }
 
 /* Toutes les images du site en niveaux de gris */
 #ailleurs img, #formation img, #journal img { filter: grayscale(1) contrast(1.05); }
+
+/* Thème clair : pas de halo lumineux autour du texte (il faisait une tache grise) */
+:root[data-theme="light"] .glow-text, :root[data-theme="light"] .eyebrow, :root[data-theme="light"] .when, :root[data-theme="light"] .hero-role,
+:root[data-theme="light"] .section h2, :root[data-theme="light"] .section h2 em, :root[data-theme="light"] .contact-card h2, :root[data-theme="light"] .contact-card h2 em,
+:root[data-theme="light"] .nav a.is-current, :root[data-theme="light"] .project-kind { text-shadow: none; }
+:root[data-theme="light"] .fiche .hero-role, :root[data-theme="light"] .fiche .eyebrow { text-shadow: 0 0 14px rgba(255,255,255,.3); }
+
+/* Téléphone : le sticker passe au-dessus du titre au lieu de le recouvrir */
+@media (max-width: 920px) {
+  .section-head::after { top: -58px; width: 64px; height: 64px; }
+}
