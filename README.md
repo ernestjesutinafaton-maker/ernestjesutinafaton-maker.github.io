@@ -4,7 +4,9 @@
 
 Portfolio et blog d'Ernest Afaton, en trois versions :
 
-- **le portfolio classique**, en page d'accueil : tout le parcours sur une seule page (projets, compétences, formation, certifications) ;
+- **le portfolio classique**, en page d'accueil : tout le parcours sur une seule page (fiche de présentation, projets,
+  compétences, formation, certifications), avec un menu en onglets et des sections à déplier pour les détails. C'est un
+  site à part entière : les autres versions n'y apparaissent que sous forme de cartes, dans la section « Ailleurs » ;
 - **la version immersive**, sous `/3d/` : un royaume fortifié sur une île volante, modélisé et éclairé dans **Blender**.
   Visite guidée au défilement (chaque lieu est un chapitre du parcours), ou mode libre pour entrer dans les bâtiments et
   parler aux habitants, avec les autres visiteurs en temps réel ;
@@ -25,7 +27,7 @@ Les trois versions existent en français et en anglais (bouton FR / EN, ou `?lan
 
 | Portfolio classique (`/`) | Version jeu (`/jeu/`) |
 |---|---|
-| [![La page d'accueil : présentation, boutons pour jouer ou voir les projets, lien vers la version 3D](docs/apercu-accueil.jpg)](https://ernestjesutinafaton-maker.github.io/) | [![Le Château, au centre de l'île : le panneau « À propos » ouvert à droite, le niveau en cours à gauche](docs/apercu.png)](https://ernestjesutinafaton-maker.github.io/jeu/) |
+| [![La page d'accueil : la fiche de présentation (recherche, formation, langues, contact) et quelques chiffres](docs/apercu-accueil.jpg)](https://ernestjesutinafaton-maker.github.io/) | [![Le Château, au centre de l'île : le panneau « À propos » ouvert à droite, le niveau en cours à gauche](docs/apercu.png)](https://ernestjesutinafaton-maker.github.io/jeu/) |
 
 > **In English:** my portfolio and blog. The home page is a classic one-page resume; the immersive version
 > ([/3d/](https://ernestjesutinafaton-maker.github.io/3d/?lang=en)) is a walled kingdom on a floating island, modeled by a

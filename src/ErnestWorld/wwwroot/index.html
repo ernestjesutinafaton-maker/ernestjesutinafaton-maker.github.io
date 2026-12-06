@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   PORTFOLIO D'ERNEST AFATON · page d'accueil du site
-  Page statique (HTML, CSS, JavaScript) qui s'affiche tout de suite. Le bouton « Jouer » ouvre
-  la version jeu du portfolio (/jeu/), une île en 3D écrite en C# avec Blazor WebAssembly.
+  Page statique (HTML, CSS, JavaScript) qui s'affiche tout de suite. C'est un site à part entière :
+  il ne montre aucune image des autres versions, sauf sur leur carte dans la section « Ailleurs »
+  (le royaume en 3D /3d/, la version jeu /jeu/).
   Le texte est en français dans la page ; site/portfolio.js le passe en anglais à la demande.
 -->
 <html lang="fr" data-theme="dark">
@@ -11,24 +12,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <title>Ernest Afaton · Portfolio de développeur</title>
-  <meta name="description" content="Portfolio d'Ernest Afaton, étudiant en 2e année de Bachelor Informatique à l'EPSI Lyon : applications web et mobiles, systèmes et réseaux, IoT. Recherche un stage de 4 à 5 semaines. Version jeu en 3D incluse.">
+  <meta name="description" content="Portfolio d'Ernest Afaton, étudiant en 2e année de Bachelor Informatique à l'EPSI Lyon : applications web et mobiles, systèmes et réseaux, IoT. Recherche un stage de 4 à 5 semaines.">
   <meta name="theme-color" content="#12100e">
   <link rel="canonical" href="https://ernestjesutinafaton-maker.github.io/">
 
   <meta property="og:title" content="Ernest Afaton · Portfolio de développeur">
-  <meta property="og:description" content="Applications web et mobiles, systèmes et réseaux, IoT. Et une version jeu du portfolio : une île en 3D à explorer.">
+  <meta property="og:description" content="Applications web et mobiles, systèmes et réseaux, IoT. Étudiant à l'EPSI Lyon, disponible pour un stage de 4 à 5 semaines.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ernestjesutinafaton-maker.github.io/">
-  <meta property="og:image" content="https://ernestjesutinafaton-maker.github.io/og-image.png">
+  <!-- Image de partage propre au portfolio (og-image.png reste celle de la version jeu) -->
+  <meta property="og:image" content="https://ernestjesutinafaton-maker.github.io/site/partage.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="Le Journal d'Ernest" href="rss.xml">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%23D946EF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='white'%3EEA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312100e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23e9a466'%3EEA%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Fragment+Mono&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
   <!-- Langue et thème appliqués avant l'affichage (même réglage que le jeu : « ernest-lang ») -->
   <script>
@@ -71,23 +73,21 @@
   <header class="site-header" id="haut">
     <div class="container header-inner">
       <a class="logo" href="#accueil" data-i18n-attr="aria-label=logo.label" aria-label="Retour en haut de la page">
-        <span class="logo-mark">EA</span>
         <span class="logo-text">Ernest Afaton</span>
+        <span class="logo-sub" data-i18n="logo.sub">Portfolio · Lyon</span>
       </a>
 
-      <nav id="menu" class="nav" data-i18n-attr="aria-label=nav.label" aria-label="Navigation principale">
-        <ul>
-          <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
-          <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
-          <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
-          <li><a href="#certifications" data-i18n="nav.certs">Certifications</a></li>
-          <li><a href="#journal" data-i18n="nav.journal">Journal</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-          <li class="nav-cv"><a href="CV_Ernest_Afaton.pdf" target="_blank" rel="noopener" data-i18n="cv.btn">Mon CV (PDF)</a></li>
-        </ul>
-      </nav>
-
       <div class="header-tools">
+        <!-- Le CV en PDF, toujours à portée de main pendant le défilement -->
+        <a class="btn btn-ghost btn-small btn-cv" href="CV_Ernest_Afaton.pdf" target="_blank" rel="noopener" data-i18n-attr="aria-label=cv.label;title=cv.label" aria-label="Ouvrir mon CV (PDF)" title="Ouvrir mon CV (PDF)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          <span>CV</span>
+        </a>
+        <!-- La version 3D est un site à part : un simple lien, sans son image -->
+        <a class="btn btn-ghost btn-small lien-entete-3d" href="3d/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg>
+          <span data-i18n="header.3d">Version 3D</span>
+        </a>
         <div class="lang-switch" role="group" aria-label="Langue / Language">
           <button type="button" data-set-lang="fr" lang="fr" aria-pressed="true">FR</button>
           <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
@@ -96,115 +96,91 @@
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
-        <!-- Le CV en PDF, toujours à portée de main pendant le défilement -->
-        <a class="btn btn-ghost btn-small btn-cv" href="CV_Ernest_Afaton.pdf" target="_blank" rel="noopener" data-i18n-attr="aria-label=cv.label;title=cv.label" aria-label="Ouvrir mon CV (PDF)" title="Ouvrir mon CV (PDF)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-          <span>CV</span>
-        </a>
-        <a class="btn btn-3d btn-small" href="3d/">
-          <span class="point-3d" aria-hidden="true"></span>
-          <span data-i18n="header.3d">Royaume 3D</span>
-        </a>
-        <a class="btn btn-ghost btn-small play-link" href="jeu/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6l-.7 6.9A3 3 0 0 0 5 19c1 0 1.9-.5 2.4-1.3L8.6 16h6.8l1.2 1.7A3 3 0 0 0 19 19a3 3 0 0 0 3-3.5l-.7-6.9a4 4 0 0 0-4-3.6z"/></svg>
-          <span data-i18n="header.play">Jouer</span>
-        </a>
-        <button class="icon-btn menu-btn" id="menu-toggle" type="button" data-i18n-attr="aria-label=menu.label" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
       </div>
     </div>
   </header>
 
+  <!-- Le menu : des onglets qui restent en haut de l'écran ; sur téléphone, on les fait glisser -->
+  <nav id="menu" class="nav" data-i18n-attr="aria-label=nav.label" aria-label="Navigation principale">
+    <div class="container">
+      <ul>
+        <li><a href="#accueil" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
+        <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+        <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+        <li><a href="#experience" data-i18n="nav.path">Parcours</a></li>
+        <li><a href="#certifications" data-i18n="nav.certs">Certifications</a></li>
+        <li><a href="#journal" data-i18n="nav.journal">Journal</a></li>
+        <li><a href="#ailleurs" data-i18n="nav.elsewhere">Ailleurs</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <main id="contenu">
 
-    <!-- ================= ACCUEIL ================= -->
-    <section class="hero hero-cinema" id="accueil">
-      <!-- Le royaume en 3D, rendu par Blender : le fond de l'accueil, comme un plan de cinéma -->
-      <div class="hero-media" aria-hidden="true">
-        <img src="3d/assets/affiche.webp" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
-      </div>
-
-      <div class="container hero-cinema-inner">
-        <div class="hero-text">
-          <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Disponible pour un stage de 4 à 5 semaines</span></p>
-
-          <h1>
-            <span class="hero-hello" data-i18n="hero.hello">Bonjour, je suis</span>
-            <span class="gradient-text">Ernest <em>Afaton</em></span>
-          </h1>
-
-          <p class="hero-role mono" data-i18n="hero.role">Développeur web et mobile · Systèmes et réseaux · IoT</p>
-
-          <p class="hero-lead" data-i18n="hero.lead">
-            Étudiant en 2<sup>e</sup> année de Bachelor Informatique à l'EPSI Lyon. Je construis des applications
-            complètes, je monte des infrastructures et je prototype des objets connectés. Mon portfolio se visite
-            aussi en 3D, comme un film, et se joue comme un jeu.
-          </p>
-
-          <div class="actions">
-            <a class="btn btn-3d btn-large" href="3d/">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg>
-              <span data-i18n="hero.enter3d">Entrer dans le royaume 3D</span>
-            </a>
-            <a class="btn btn-ghost btn-large play-link" href="jeu/">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-              <span data-i18n="hero.play">Jouer mon portfolio</span>
-            </a>
-            <a class="btn btn-ghost btn-large" href="CV_Ernest_Afaton.pdf" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-              <span data-i18n="cv.btn">Mon CV (PDF)</span>
-            </a>
-            <a class="lien-bas" href="#projets"><span data-i18n="hero.projects">Voir mes projets</span> <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <!-- La version 3D, mise en avant : on ne doit pas croire que seul « Jouer » mène quelque part -->
-        <a class="carte-3d" href="3d/">
-          <span class="carte-3d-haut">
-            <span class="carte-3d-tag" data-i18n="hero.new3dBadge">Nouveau</span>
-            <span class="carte-3d-meta" data-i18n="hero.card3dMeta">Version cinématique · Blender</span>
-          </span>
-          <span class="carte-3d-titre" data-i18n="hero.card3dTitle">Le royaume en 3D</span>
-          <span class="carte-3d-texte" data-i18n="hero.card3dText">Visite guidée au défilement, ou promenade libre : entre dans les bâtiments, parle aux habitants, croise les autres visiteurs en direct.</span>
-          <span class="carte-3d-cta"><span data-i18n="hero.card3dCta">Lancer la visite</span> <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-
+    <!-- ================= ACCUEIL : LA FICHE ================= -->
+    <!-- Pas d'image ici : l'essentiel d'un coup d'œil, comme une fiche de présentation -->
+    <section class="hero" id="accueil">
       <div class="container">
+        <article class="fiche">
+          <div class="fiche-haut">
+            <p class="label" data-i18n="hero.card">Fiche</p>
+            <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Disponible pour un stage de 4 à 5 semaines</span></p>
+          </div>
+
+          <div class="fiche-grille">
+            <div class="fiche-identite">
+              <h1>
+                <span class="hero-hello" data-i18n="hero.hello">Bonjour, je suis</span>
+                <span class="nom">Ernest <em>Afaton</em></span>
+              </h1>
+              <p class="hero-role" data-i18n="hero.role">Développeur web et mobile · Systèmes et réseaux · IoT</p>
+              <p class="hero-lead" data-i18n="hero.lead">
+                Étudiant en 2<sup>e</sup> année de Bachelor Informatique à l'EPSI Lyon. Je construis des applications
+                complètes, je monte des infrastructures et je prototype des objets connectés.
+              </p>
+              <p class="fiche-mail"><span class="label">Email</span> <a href="mailto:ernestjesutinafaton@gmail.com">ernestjesutinafaton@gmail.com</a></p>
+            </div>
+
+            <div class="fiche-droite">
+              <dl class="fiche-infos" data-i18n-attr="aria-label=facts.label" aria-label="En bref">
+                <div><dt data-i18n="facts.seek">Recherche</dt><dd data-i18n="facts.seekLong">Stage de 4 à 5 semaines, en développement ou en systèmes et réseaux</dd></div>
+                <div><dt data-i18n="facts.city">Ville</dt><dd>Lyon, France</dd></div>
+                <div><dt data-i18n="facts.edu">Formation</dt><dd data-i18n="facts.eduV">Bachelor Informatique, 2<sup>e</sup>&nbsp;année&nbsp;· EPSI Lyon</dd></div>
+                <div><dt data-i18n="facts.track">Parcours</dt><dd data-i18n="facts.trackV">Conception et Développement</dd></div>
+                <div><dt data-i18n="facts.dipl">Diplôme</dt><dd data-i18n="facts.diplV">BTS SIO SLAM · session 2027</dd></div>
+                <div><dt data-i18n="facts.lang">Langues</dt><dd data-i18n="facts.langV">Français (natif) · Anglais (B2)</dd></div>
+              </dl>
+
+              <div class="fiche-actions">
+                <a class="btn btn-accent" href="mailto:ernestjesutinafaton@gmail.com">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  <span data-i18n="hero.contact">Me contacter</span>
+                </a>
+                <a class="btn btn-ghost" href="CV_Ernest_Afaton.pdf" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                  <span data-i18n="cv.btn">Mon CV (PDF)</span>
+                </a>
+                <a class="btn btn-ghost" href="https://linkedin.com/in/ernest-afaton-1280a4361/" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+                  LinkedIn
+                </a>
+                <a class="btn btn-ghost" href="https://github.com/ernestjesutinafaton-maker" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.1 5.4 2.4 5.4 2.4a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
           <ul class="stats" data-i18n-attr="aria-label=stats.label" aria-label="Quelques chiffres">
             <li><strong>16</strong><span data-i18n="stats.projects">projets</span></li>
             <li><strong>10</strong><span data-i18n="stats.certs">certificats obtenus</span></li>
             <li><strong data-i18n="stats.iotNum">2<sup>e</sup></strong><span data-i18n="stats.iot">Workshop National IoT</span></li>
             <li><strong data-i18n="stats.nasNum">99,9 %</strong><span data-i18n="stats.nas">disponibilité du NAS en stage</span></li>
           </ul>
-      </div>
-    </section>
-
-    <!-- ================= LES AUTRES VERSIONS ================= -->
-    <section class="section section-versions" id="jeu-intro" aria-labelledby="versions-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="versions.eyebrow">Au-delà de cette page</p>
-          <h2 id="versions-title" data-i18n="versions.title">Deux autres façons de <em>découvrir</em> mon parcours.</h2>
-        </header>
-
-        <div class="versions-grille">
-          <a class="version reveal" href="3d/">
-            <span class="version-image"><img src="3d/assets/affiche.webp" width="1920" height="1080" alt="Le royaume en 3D, vu du ciel au coucher du soleil" data-i18n-attr="alt=v3d.alt" loading="lazy" decoding="async"></span>
-            <span class="version-meta"><span>01</span> <span data-i18n="v3d.meta">Version cinématique · Blender et Three.js</span></span>
-            <span class="version-titre" data-i18n="v3d.title">Le royaume en 3D</span>
-            <span class="version-texte" data-i18n="v3d.text">Un royaume fortifié sur une île volante, modélisé et éclairé dans Blender. Suis la visite guidée en faisant défiler la page, ou promène-toi librement : chaque bâtiment s'ouvre, et les habitants parlent de mes projets.</span>
-            <span class="version-cta"><span data-i18n="v3d.cta">Entrer dans le royaume</span> <span aria-hidden="true">→</span></span>
-          </a>
-          <a class="version reveal play-link" href="jeu/">
-            <span class="version-image"><img src="site/ile.webp" width="1200" height="750" alt="L'île de la version jeu, vue de haut" data-i18n-attr="alt=game.alt;src=game.img" loading="lazy" decoding="async"></span>
-            <span class="version-meta"><span>02</span> <span data-i18n="vjeu.meta">Version jeu · C# et Blazor</span></span>
-            <span class="version-titre" data-i18n="game.name">Le Monde d'Ernest</span>
-            <span class="version-texte" data-i18n="vjeu.text">16 lieux à explorer, 5 boss à affronter avec des questions sur mes projets, 16 succès à débloquer, et un phare où me recruter à la fin de l'aventure.</span>
-            <span class="version-cta"><span data-i18n="gameSec.cta">Lancer le jeu</span> <span aria-hidden="true">→</span></span>
-          </a>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -213,7 +189,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="eyebrow" data-i18n="about.eyebrow">01 · À propos</p>
-          <h2 data-i18n="about.title">Comprendre comment les choses fonctionnent, puis les construire.</h2>
+          <h2 data-i18n="about.title">Comprendre comment les choses fonctionnent, puis les <em>construire</em>.</h2>
         </header>
 
         <div class="about">
@@ -223,17 +199,28 @@
             <p data-i18n="about.p3">J'aime descendre dans les couches : d'un framework PHP écrit sans librairie jusqu'à un serveur NAS conteneurisé accessible à distance. Je cherche un stage pour mettre ces compétences au service d'une équipe.</p>
           </div>
 
-          <aside class="card facts reveal" data-i18n-attr="aria-label=facts.label" aria-label="En bref">
-            <p class="card-label" data-i18n="facts.title">En bref</p>
-            <dl>
-              <div><dt data-i18n="facts.edu">Formation</dt><dd data-i18n="facts.eduV">Bachelor Informatique, 2<sup>e</sup> année · EPSI Lyon</dd></div>
-              <div><dt data-i18n="facts.track">Parcours</dt><dd data-i18n="facts.trackV">Conception et Développement</dd></div>
-              <div><dt data-i18n="facts.dipl">Diplôme</dt><dd data-i18n="facts.diplV">BTS SIO SLAM · session 2027</dd></div>
-              <div><dt data-i18n="facts.seek">Recherche</dt><dd data-i18n="facts.seekV">Stage de 4 à 5 semaines</dd></div>
-              <div><dt data-i18n="facts.lang">Langues</dt><dd data-i18n="facts.langV">Français (natif) · Anglais (B2)</dd></div>
-              <div><dt data-i18n="facts.city">Ville</dt><dd>Lyon, France</dd></div>
-            </dl>
-          </aside>
+          <!-- Informations complémentaires, à déplier -->
+          <div class="accordeon reveal">
+            <details class="plus" open>
+              <summary data-i18n="about.workT">Ma façon de travailler</summary>
+              <div class="plus-corps">
+                <p data-i18n="about.work">Curieux, rigoureux et autonome. J'ai été <strong>Scrum Master</strong> sur 4 projets collectifs, et j'écris sur ce que je construis dans mon Journal.</p>
+              </div>
+            </details>
+            <details class="plus">
+              <summary data-i18n="about.seekT">Ce que je recherche</summary>
+              <div class="plus-corps">
+                <p data-i18n="about.seek">Un <strong>stage de 4 à 5 semaines</strong> en développement ou en systèmes et réseaux. Je parle français (langue maternelle) et anglais (B2).</p>
+              </div>
+            </details>
+            <details class="plus">
+              <summary data-i18n="about.loveT">Ce que j'aime</summary>
+              <div class="plus-corps">
+                <ul class="chips"><li data-i18n="about.love1">Échecs</li><li data-i18n="about.love2">Football</li><li data-i18n="about.love3">Impression 3D</li><li data-i18n="about.love4">IA</li></ul>
+                <a class="lien-fleche" href="https://www.chess.com/member/slazy-corps" target="_blank" rel="noopener"><span data-i18n="about.chess">Me défier aux échecs</span> <span aria-hidden="true">↗</span></a>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -311,7 +298,7 @@
           <div class="exp-head">
             <div>
               <h3 data-i18n="exp.role">Stagiaire développeur / assistant Fablab</h3>
-              <p class="exp-org">MyDil · Digital Innovation Lab</p>
+              <p class="exp-org" data-i18n="exp.org">MyDil · Digital Innovation Lab · stage de 1<sup>re</sup> année</p>
             </div>
             <p class="badge" data-i18n="exp.when">Avril - juin 2026</p>
           </div>
@@ -321,6 +308,19 @@
             <li data-i18n="exp.l3"><strong>Scrum Master</strong> sur 4 projets collectifs.</li>
           </ul>
           <ul class="chips"><li>Laravel</li><li>PostgreSQL</li><li>OpenMediaVault</li><li>Docker</li><li>Tailscale</li><li>Scrum</li></ul>
+
+          <details class="plus">
+            <summary data-i18n="exp.nasT">Le NAS, étape par étape</summary>
+            <div class="plus-corps">
+              <ul>
+                <li data-i18n="exp.nas1"><strong>OpenMediaVault</strong>, une distribution Linux pensée pour le stockage en réseau : disques, partages et utilisateurs gérés depuis une interface web.</li>
+                <li data-i18n="exp.nas2">Un <strong>conteneur Docker</strong> par service, décrit dans un fichier Docker Compose : chaque service se met à jour ou se redéploie sans toucher aux autres.</li>
+                <li data-i18n="exp.nas3"><strong>Nextcloud</strong> comme cloud privé : fichiers accessibles depuis un navigateur ou un téléphone, les données restant sur la machine.</li>
+                <li data-i18n="exp.nas4"><strong>Tailscale</strong> (WireGuard) pour l'accès à distance : un réseau privé chiffré, sans ouvrir aucun port sur le routeur.</li>
+              </ul>
+              <a class="lien-fleche" href="journal/un-pc-d-ecole-devenu-nas" hreflang="fr"><span data-i18n="exp.nasRead">Lire l'article complet</span> <span aria-hidden="true">→</span></a>
+            </div>
+          </details>
         </article>
       </div>
     </section>
@@ -333,18 +333,39 @@
           <h2 data-i18n="proj.title">Ce que j'ai construit.</h2>
         </header>
 
-        <div class="filters reveal" role="group" data-i18n-attr="aria-label=proj.filter" aria-label="Filtrer les projets">
-          <button type="button" class="filter is-active" data-filter="tous" aria-pressed="true" data-i18n="proj.all">Tous</button>
-          <button type="button" class="filter" data-filter="perso" aria-pressed="false" data-i18n="proj.perso">Personnels</button>
-          <button type="button" class="filter" data-filter="formation" aria-pressed="false" data-i18n="proj.school">Formation</button>
+        <div class="carrousel-tete reveal">
+          <div class="filters" role="group" data-i18n-attr="aria-label=proj.filter" aria-label="Filtrer les projets">
+            <button type="button" class="filter is-active" data-filter="tous" aria-pressed="true" data-i18n="proj.all">Tous</button>
+            <button type="button" class="filter" data-filter="perso" aria-pressed="false" data-i18n="proj.perso">Personnels</button>
+            <button type="button" class="filter" data-filter="formation" aria-pressed="false" data-i18n="proj.school">Formation</button>
+          </div>
+          <div class="carrousel-nav">
+            <p class="compteur" aria-live="polite"><strong id="projet-courant">01</strong> / <span id="projet-total">16</span></p>
+            <button type="button" class="fleche" id="projet-prec" data-i18n-attr="aria-label=proj.prev" aria-label="Projet précédent">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="fleche" id="projet-suiv" data-i18n-attr="aria-label=proj.next" aria-label="Projet suivant">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
 
-        <ul class="projects">
+        <ul class="projects" id="projets-liste" tabindex="0" data-i18n-attr="aria-label=proj.list" aria-label="Liste des projets, à faire défiler">
           <li class="card project featured reveal" data-cat="perso">
             <div class="project-top"><span class="project-kind">SaaS · Web</span><span class="pill pill-live" data-i18n="p.ecopayPill">En test · 5 testeurs</span></div>
             <h3>ÉcoPay</h3>
             <p data-i18n="p.ecopay">Plateforme SaaS de gestion et d'encaissement des frais de scolarité pour les écoles privées d'Afrique de l'Ouest (7 pays), avec paiement Mobile Money et rappels automatiques aux parents.</p>
             <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>PostgreSQL</li><li>FedaPay</li><li>CinetPay</li></ul>
+            <details class="plus">
+              <summary data-i18n="p.more">En savoir plus</summary>
+              <div class="plus-corps">
+                <ul>
+                  <li data-i18n="p.ecopayM1">Paiement des familles par Mobile Money.</li>
+                  <li data-i18n="p.ecopayM2">Rappels automatiques aux parents.</li>
+                  <li data-i18n="p.ecopayM3">Suivi des soldes et exports pour l'administration de l'école.</li>
+                </ul>
+              </div>
+            </details>
             <div class="project-links">
               <a href="https://ecopay-services.vercel.app" target="_blank" rel="noopener"><span data-i18n="p.site">Voir le site</span> <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/ernestjesutinafaton-maker/EcoPay-presentation" target="_blank" rel="noopener"><span data-i18n="p.overview">Présentation</span> <span aria-hidden="true">↗</span></a>
@@ -356,6 +377,18 @@
             <h3>Boutik</h3>
             <p data-i18n="p.boutik">Caisse, stock et ventes à crédit pour les commerces, sur Android, iPhone et ordinateur. Fonctionne sans connexion et se synchronise automatiquement dès que le réseau revient.</p>
             <ul class="chips"><li>React Native</li><li>Expo</li><li>Tauri</li><li>TypeScript</li><li>Supabase</li><li>PowerSync</li></ul>
+            <details class="plus">
+              <summary data-i18n="p.more">En savoir plus</summary>
+              <div class="plus-corps">
+                <ul>
+                  <li data-i18n="p.boutikM1">Chaque appareil garde sa propre base de données (SQLite) : l'interface ne dépend jamais du réseau.</li>
+                  <li data-i18n="p.boutikM2">PowerSync envoie les ventes vers Supabase (PostgreSQL) dès que la connexion revient.</li>
+                  <li data-i18n="p.boutikM3">Impression de tickets et suivi du crédit de chaque client.</li>
+                  <li data-i18n="p.boutikM4">Expo pour Android et iPhone, Tauri pour l'ordinateur, tests avec Vitest.</li>
+                </ul>
+                <a class="lien-fleche" href="journal/boutik-une-caisse-sans-internet" hreflang="fr"><span data-i18n="p.article">Lire l'article</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </details>
             <div class="project-links">
               <a href="https://boutik-services.vercel.app" target="_blank" rel="noopener"><span data-i18n="p.site">Voir le site</span> <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/ernestjesutinafaton-maker/Boutik-presentation" target="_blank" rel="noopener"><span data-i18n="p.overview">Présentation</span> <span aria-hidden="true">↗</span></a>
@@ -363,10 +396,19 @@
           </li>
 
           <li class="card project reveal" data-cat="perso">
-            <div class="project-top"><span class="project-kind" data-i18n="p.worldKind">Jeu 3D · C#</span><span class="pill pill-game" data-i18n="p.worldPill">Ce site</span></div>
+            <div class="project-top"><span class="project-kind" data-i18n="p.worldKind">Jeu 3D · C#</span><span class="pill pill-game" data-i18n="p.worldPill">En ligne</span></div>
             <h3 data-i18n="p.worldName">Le Monde d'Ernest</h3>
             <p data-i18n="p.world">La version jeu de ce portfolio : une île en 3D avec 16 lieux, 5 boss, un blog et une newsletter.</p>
             <ul class="chips"><li>C#</li><li>Blazor WebAssembly</li><li>Three.js</li><li>xUnit</li><li>GitHub Actions</li></ul>
+            <details class="plus">
+              <summary data-i18n="p.more">En savoir plus</summary>
+              <div class="plus-corps">
+                <ul>
+                  <li data-i18n="p.worldM1">16 lieux à explorer, 5 boss à affronter avec des questions sur mes projets, 16 succès à débloquer.</li>
+                  <li data-i18n="p.worldM2">Les règles du jeu (combats, boss, questions) sont une bibliothèque C# testée avec xUnit.</li>
+                </ul>
+              </div>
+            </details>
             <div class="project-links">
               <a href="jeu/" class="play-link"><span data-i18n="p.play">Jouer</span> <span aria-hidden="true">→</span></a>
               <a href="https://github.com/ernestjesutinafaton-maker/ernestjesutinafaton-maker.github.io" target="_blank" rel="noopener"><span data-i18n="p.repo">Dépôt</span> <span aria-hidden="true">↗</span></a>
@@ -389,6 +431,15 @@
             <h3>Cascade Arena</h3>
             <p data-i18n="p.cascade">Apprendre le CSS en jouant : 1 050 niveaux, 25 cours, défis visuels, duels contre des bots et classement Elo.</p>
             <ul class="chips"><li>JavaScript</li><li>CSS</li><li>Firebase</li></ul>
+            <details class="plus">
+              <summary data-i18n="p.more">En savoir plus</summary>
+              <div class="plus-corps">
+                <ul>
+                  <li data-i18n="p.cascadeM1">32 défis visuels et 8 bots dans l'arène, de 820 à 2 280 Elo.</li>
+                  <li data-i18n="p.cascadeM2">XP, rangs Elo, badges, défi du jour, lobby en ligne et classement.</li>
+                </ul>
+              </div>
+            </details>
             <div class="project-links">
               <a href="https://cascade-arena.web.app" target="_blank" rel="noopener"><span data-i18n="p.play">Jouer</span> <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/ernestjesutinafaton-maker/Cascade-arena" target="_blank" rel="noopener"><span data-i18n="p.repo">Dépôt</span> <span aria-hidden="true">↗</span></a>
@@ -400,6 +451,15 @@
             <h3>readme-start</h3>
             <p data-i18n="p.readme">Génère un README.md complet à partir des fichiers d'un projet. 12 écosystèmes, zéro dépendance, 100 % hors ligne.</p>
             <ul class="chips"><li>Node.js</li><li>JavaScript</li><li>GitHub Actions</li></ul>
+            <details class="plus">
+              <summary data-i18n="p.more">En savoir plus</summary>
+              <div class="plus-corps">
+                <ul>
+                  <li data-i18n="p.readmeM1">Une seule commande pour générer le fichier.</li>
+                  <li data-i18n="p.readmeM2">Il se régénère sans perdre ce qui a été écrit à la main.</li>
+                </ul>
+              </div>
+            </details>
             <div class="project-links">
               <a href="https://ernestjesutinafaton-maker.github.io/readme-start/" target="_blank" rel="noopener"><span data-i18n="p.website">Site</span> <span aria-hidden="true">↗</span></a>
               <a href="https://github.com/ernestjesutinafaton-maker/readme-start" target="_blank" rel="noopener"><span data-i18n="p.repo">Dépôt</span> <span aria-hidden="true">↗</span></a>
@@ -411,6 +471,16 @@
             <h3>HiveTown</h3>
             <p data-i18n="p.hive">Un monde 3D où chaque utilisateur a sa maison et ses assistants IA qui collaborent entre eux pour livrer des tâches.</p>
             <ul class="chips"><li>TypeScript</li><li>Three.js</li><li>Node.js</li><li>Express</li><li>Claude API</li></ul>
+            <details class="plus">
+              <summary data-i18n="p.more">En savoir plus</summary>
+              <div class="plus-corps">
+                <ul>
+                  <li data-i18n="p.hiveM1">Un personnage et une maison sur une carte partagée.</li>
+                  <li data-i18n="p.hiveM2">Des assistants IA avec un rôle, des règles et un budget.</li>
+                  <li data-i18n="p.hiveM3">Un travail d'équipe façon agile, avec validation humaine.</li>
+                </ul>
+              </div>
+            </details>
             <div class="project-links">
               <a href="https://github.com/ernestjesutinafaton-maker/HiveTown" target="_blank" rel="noopener"><span data-i18n="p.repo">Dépôt</span> <span aria-hidden="true">↗</span></a>
             </div>
@@ -428,6 +498,9 @@
             <h3 data-i18n="p.nasName">NAS auto-hébergé</h3>
             <p data-i18n="p.nas">Un poste de l'école transformé en serveur NAS : partage de fichiers, cloud privé, services isolés en conteneurs et accès distant chiffré sans ouverture de ports.</p>
             <ul class="chips"><li>OpenMediaVault</li><li>Docker Compose</li><li>Nextcloud</li><li>Tailscale</li></ul>
+            <div class="project-links">
+              <a href="journal/un-pc-d-ecole-devenu-nas" hreflang="fr"><span data-i18n="p.article">Lire l'article</span> <span aria-hidden="true">→</span></a>
+            </div>
           </li>
 
           <li class="card project reveal" data-cat="formation">
@@ -492,6 +565,11 @@
             </div>
           </li>
         </ul>
+
+        <div class="carrousel-pied">
+          <span class="barre" aria-hidden="true"><span id="projet-barre"></span></span>
+          <p data-i18n="proj.hint">Glissez, faites défiler ou utilisez les flèches pour parcourir les projets.</p>
+        </div>
       </div>
     </section>
 
@@ -527,12 +605,24 @@
             </li>
           </ol>
 
-          <div class="modules reveal">
-            <p class="card-label" data-i18n="edu.modules">Modules suivis en 2<sup>e</sup> année</p>
+          <div class="card modules reveal">
+            <p class="label" data-i18n="edu.modules">Modules suivis en 2<sup>e</sup> année</p>
             <div class="module"><h3 data-i18n="edu.m1">Développement</h3><p data-i18n="edu.m1t">Framework PHP, Symfony, Angular, JavaScript, POO en Python, application métier</p></div>
             <div class="module"><h3 data-i18n="edu.m2">Conception</h3><p data-i18n="edu.m2t">Modélisation UML (cas d'utilisation, séquences), conception et exploitation de bases de données</p></div>
             <div class="module"><h3 data-i18n="edu.m3">Systèmes et réseaux</h3><p data-i18n="edu.m3t">Active Directory, haute disponibilité HSRP / VRRP, proxy Squid, gestion d'incidents avec GLPI</p></div>
             <div class="module"><h3 data-i18n="edu.m4">Transversal</h3><p data-i18n="edu.m4t">Management, anglais technique, workshop IoT</p></div>
+            <details class="plus">
+              <summary data-i18n="edu.btsT">Les épreuves du BTS SIO SLAM</summary>
+              <div class="plus-corps">
+                <ul>
+                  <li data-i18n="edu.bts1">Conception et développement d'applications</li>
+                  <li data-i18n="edu.bts2">Support et mise à disposition de services informatiques</li>
+                  <li data-i18n="edu.bts3">Cybersécurité des services informatiques</li>
+                  <li data-i18n="edu.bts4">Mathématiques pour l'informatique</li>
+                  <li data-i18n="edu.bts5">Culture économique, juridique et managériale</li>
+                </ul>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -543,15 +633,16 @@
           <p class="muted" data-i18n="certs.sub">10 certificats obtenus en novembre 2026, chacun vérifiable en un clic, puis mes distinctions et mes diplômes.</p>
         </div>
 
-        <!-- Claude Academy (Anthropic) : 6 certificats -->
-        <div class="cert-group">
-          <div class="cert-group-head reveal">
+        <!-- Claude Academy (Anthropic) : 6 certificats. Chaque groupe se déplie ; le premier est ouvert. -->
+        <details class="cert-group" open>
+          <summary>
             <span class="cert-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.4L19.5 10l-5.7 1.6L12 17l-1.8-5.4L4.5 10l5.7-1.6z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span>
-            <div>
+            <span class="cert-group-titre">
               <h4>Claude Academy · Anthropic</h4>
-              <p class="muted" data-i18n="cg.anth">6 certificats obtenus · IA, agents et outils pour développeurs · novembre 2026</p>
-            </div>
-          </div>
+              <span data-i18n="cg.anth">6 certificats obtenus · IA, agents et outils pour développeurs · novembre 2026</span>
+            </span>
+            <span class="cert-compte" data-i18n="cg.n6">6 certificats</span>
+          </summary>
           <ul class="certs">
             <li class="card cert cert-image reveal">
               <a class="cert-apercu" href="https://academy.claude.com/verify/f509d07cea47082bd646ec2c51bdb075" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="site/certificats/claude-api.webp" width="720" height="500" alt="" loading="lazy" decoding="async"></a>
@@ -596,17 +687,18 @@
               <p class="cert-pied"><time datetime="2026-11-14" data-i18n="cert.d14">14 nov. 2026</time><a class="cert-lien" href="https://academy.claude.com/verify/233e781dd29d1552b4cd73ffd9c06519" target="_blank" rel="noopener"><span data-i18n="cert.verify">Vérifier</span> <span aria-hidden="true">↗</span></a></p>
             </li>
           </ul>
-        </div>
+        </details>
 
         <!-- LinkedIn Learning : 4 certificats (titres officiels en français) -->
-        <div class="cert-group">
-          <div class="cert-group-head reveal">
-            <span class="cert-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span>
-            <div>
+        <details class="cert-group">
+          <summary>
+            <span class="cert-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span>
+            <span class="cert-group-titre">
               <h4>LinkedIn Learning</h4>
-              <p class="muted" data-i18n="cg.li">4 certificats obtenus · programmation, gestion de projet, entrepreneuriat · novembre 2026</p>
-            </div>
-          </div>
+              <span data-i18n="cg.li">4 certificats obtenus · programmation, gestion de projet, entrepreneuriat · novembre 2026</span>
+            </span>
+            <span class="cert-compte" data-i18n="cg.n4">4 certificats</span>
+          </summary>
           <ul class="certs">
             <li class="card cert cert-image reveal">
               <a class="cert-apercu" href="https://www.linkedin.com/learning/certificates/b6c191f4478efa5a6f8d6484c427dbb41e62dae6d6e9fb24210e7ce65e0823a4" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="site/certificats/linkedin-programmation.webp" width="720" height="500" alt="" loading="lazy" decoding="async"></a>
@@ -641,17 +733,18 @@
               <p class="cert-pied"><time datetime="2026-11-18" data-i18n="cert.d18">18 nov. 2026</time><a class="cert-lien" href="https://www.linkedin.com/learning/certificates/65bf31b3690156f0b6a89326d12e26b796e3c1ebfa28c5d75ae8d397237380e1" target="_blank" rel="noopener"><span data-i18n="cert.view">Voir le certificat</span> <span aria-hidden="true">↗</span></a></p>
             </li>
           </ul>
-        </div>
+        </details>
 
         <!-- Distinctions et diplômes -->
-        <div class="cert-group">
-          <div class="cert-group-head reveal">
-            <span class="cert-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 3M17 6h3a3 3 0 0 1-3 3"/></svg></span>
-            <div>
+        <details class="cert-group">
+          <summary>
+            <span class="cert-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 3M17 6h3a3 3 0 0 1-3 3"/></svg></span>
+            <span class="cert-group-titre">
               <h4 data-i18n="cg.awards">Distinctions et diplômes</h4>
-              <p class="muted" data-i18n="cg.awardsSub">Une compétition, un diplôme en préparation et le baccalauréat</p>
-            </div>
-          </div>
+              <span data-i18n="cg.awardsSub">Une compétition, un diplôme en préparation et le baccalauréat</span>
+            </span>
+            <span class="cert-compte" data-i18n="cg.n3">3 éléments</span>
+          </summary>
           <ul class="certs">
             <li class="card cert reveal">
               <div class="cert-top"><h5 data-i18n="c.iotName">Workshop National IoT</h5><span class="pill pill-award" data-i18n="c.second">2<sup>e</sup> place</span></div>
@@ -669,7 +762,7 @@
               <p data-i18n="c.bac">La Prospérité, Bénin.</p>
             </li>
           </ul>
-        </div>
+        </details>
 
         <div class="center reveal certs-more">
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/ernest-afaton-1280a4361/details/certifications/" target="_blank" rel="noopener">
@@ -698,12 +791,46 @@
       </div>
     </section>
 
+    <!-- ================= AILLEURS ================= -->
+    <!-- Les autres sites : chacun a son propre univers. Leur image n'apparaît que sur leur carte. -->
+    <section id="ailleurs" class="section" aria-labelledby="ailleurs-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="more.eyebrow">07 · Ailleurs</p>
+          <h2 id="ailleurs-title" data-i18n="more.title">D'autres façons de me <em>découvrir</em>.</h2>
+          <p class="section-sub" data-i18n="more.sub">Deux sites à part, chacun avec son propre univers : une version 3D et une version jeu de ce portfolio.</p>
+        </header>
+
+        <div class="ailleurs-liste">
+          <a class="card ailleurs-carte reveal" href="3d/">
+            <span class="ailleurs-image"><img src="3d/assets/affiche.webp" width="1920" height="1080" alt="Le royaume en 3D, vu du ciel au coucher du soleil" data-i18n-attr="alt=v3d.alt" loading="lazy" decoding="async"></span>
+            <span class="ailleurs-texte">
+              <span class="ailleurs-meta" data-i18n="v3d.meta">Version 3D · Blender et Three.js</span>
+              <span class="ailleurs-titre" data-i18n="v3d.title">Le royaume en <em>3D</em></span>
+              <span class="ailleurs-desc" data-i18n="v3d.text">Un royaume fortifié sur une île volante, modélisé et éclairé dans Blender. Visite guidée au défilement, ou promenade libre dans les bâtiments.</span>
+            </span>
+            <span class="btn btn-ghost btn-small"><span data-i18n="v3d.cta">Visiter</span> <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="card ailleurs-carte reveal play-link" href="jeu/">
+            <span class="ailleurs-image"><img src="site/ile.webp" width="1200" height="750" alt="L'île de la version jeu, vue de haut" data-i18n-attr="alt=game.alt;src=game.img" loading="lazy" decoding="async"></span>
+            <span class="ailleurs-texte">
+              <span class="ailleurs-meta" data-i18n="vjeu.meta">Version jeu · C# et Blazor</span>
+              <span class="ailleurs-titre" data-i18n="game.name">Le Monde d'Ernest</span>
+              <span class="ailleurs-desc" data-i18n="vjeu.text">16 lieux à explorer, 5 boss à affronter avec des questions sur mes projets, 16 succès à débloquer.</span>
+            </span>
+            <span class="btn btn-ghost btn-small"><span data-i18n="gameSec.cta">Jouer</span> <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= CONTACT ================= -->
     <section id="contact" class="section">
       <div class="container">
         <div class="contact-card reveal">
-          <p class="eyebrow" data-i18n="contact.eyebrow">07 · Contact</p>
-          <h2 data-i18n="contact.title">Un stage à proposer ?<br><span class="gradient-text">Parlons-en.</span></h2>
+          <p class="eyebrow" data-i18n="contact.eyebrow">08 · Contact</p>
+          <h2 data-i18n="contact.title">Un stage à proposer ? <em>Parlons-en.</em></h2>
           <p data-i18n="contact.text">Je recherche un stage de 4 à 5 semaines en développement ou en systèmes et réseaux. Le plus simple pour me joindre est l'email ou LinkedIn.</p>
 
           <div class="actions center-actions">
@@ -740,8 +867,8 @@
       <p>© <span id="annee">2026</span> Ernest Afaton · Lyon</p>
       <ul class="footer-links">
         <li><a href="CV_Ernest_Afaton.pdf" target="_blank" rel="noopener" data-i18n="footer.cv">CV (PDF)</a></li>
-        <li><a href="jeu/" class="play-link" data-i18n="footer.play">Version jeu</a></li>
         <li><a href="3d/" data-i18n="footer.3d">Version 3D</a></li>
+        <li><a href="jeu/" class="play-link" data-i18n="footer.play">Version jeu</a></li>
         <li><a href="journal" data-i18n="footer.journal">Journal</a></li>
         <li><a href="rss.xml">RSS</a></li>
         <li><a href="https://github.com/ernestjesutinafaton-maker/ernestjesutinafaton-maker.github.io" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a></li>
