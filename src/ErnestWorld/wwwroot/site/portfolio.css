@@ -790,3 +790,51 @@ body { font-size: 17px; line-height: 1.47; letter-spacing: 0; }
 }
 .lang-switch { border-radius: 980px; padding: 3px; }
 .lang-switch button { border-radius: 980px; min-height: 36px; }
+
+/* ------------------------------------------------------------------ captures d'interface (cartes de projets) */
+.project:nth-child(1), .project:nth-child(4), .project:nth-child(5), .project:nth-child(6) { --st: none; }
+.project:nth-child(1) { --bg-img: url("img/shot-ecopay.webp"); }
+.project:nth-child(4) { --bg-img: url("img/shot-metrics.webp"); }
+.project:nth-child(5) { --bg-img: url("img/shot-cascade.webp"); }
+.project:nth-child(6) { --bg-img: url("img/shot-readme.webp"); }
+.project:nth-child(1)::before, .project:nth-child(4)::before, .project:nth-child(5)::before, .project:nth-child(6)::before,
+.project:nth-child(2)::before {
+  height: 170px; background-position: top center, center, top center; background-size: auto, auto, cover;
+  filter: grayscale(1) contrast(1.05); transition: filter .35s ease;
+}
+.project:nth-child(2) { --bg-img: url("img/shot-boutik.webp"); --st: none; }
+.project:hover::before { filter: none !important; }
+.project:nth-child(1):hover::before, .project:nth-child(2):hover::before, .project:nth-child(4):hover::before,
+.project:nth-child(5):hover::before, .project:nth-child(6):hover::before { filter: none; }
+
+/* ------------------------------------------------------------------ mini-cartes de compétences : sombres, avec une photo */
+.skill {
+  --ink: #f5f5f7; --ink-2: #c7c7cc; --ink-3: #a0a0a6; --line: rgba(245, 245, 247, .16); --line-2: rgba(245, 245, 247, .3);
+  --surface: #0a0a0b; --surface-2: #17171a; --bg: #000;
+  position: relative; overflow: hidden; background: #0a0a0b; color: var(--ink); border-color: rgba(245, 245, 247, .14);
+}
+.skill h3 { color: var(--ink); }
+.skill::before {
+  content: ""; display: block; height: 130px; margin: -26px -26px 20px;
+  background: linear-gradient(0deg, #0a0a0b 0%, rgba(10, 10, 11, 0) 70%), var(--ph) center / cover no-repeat, #000;
+  filter: grayscale(1) contrast(1.1);
+}
+.skill-icon { background: rgba(0, 0, 0, .6); border-color: rgba(245, 245, 247, .3); color: #f5f5f7; margin-top: -46px; position: relative; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.skills-grid > :nth-child(1) { --ph: url("img/ph-web.webp"); }
+.skills-grid > :nth-child(2) { --ph: url("img/ph-web.webp"); }
+.skills-grid > :nth-child(3) { --ph: url("img/ph-mobile.webp"); }
+.skills-grid > :nth-child(4) { --ph: url("img/ph-backend.webp"); }
+.skills-grid > :nth-child(5) { --ph: url("img/ph-systemes.webp"); }
+.skills-grid > :nth-child(6) { --ph: url("img/ph-iot.webp"); }
+.skills-grid > :nth-child(7) { --ph: url("img/bg-lignes.webp"); }
+.skills-grid > :nth-child(2)::before { background-position: center, right center, center; }
+
+/* captures : fenêtre posée sur fond sombre, en gris, en couleur au survol */
+.project:nth-child(1)::before, .project:nth-child(2)::before, .project:nth-child(4)::before, .project:nth-child(5)::before, .project:nth-child(6)::before {
+  height: 190px;
+  background: linear-gradient(0deg, #111 0%, rgba(17, 17, 17, 0) 38%), var(--bg-img) center 20px / 84% auto no-repeat, #111;
+  background-size: auto, 84% auto, auto;
+}
+.project-top { flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
+.project-top .pill { flex: none; white-space: nowrap; }
+.project-kind { min-width: 0; flex: 1 1 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
