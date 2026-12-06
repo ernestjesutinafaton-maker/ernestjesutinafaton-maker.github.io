@@ -706,3 +706,85 @@ em { font-style: normal; }
 @media (max-width: 920px) {
   .section-head::after { top: -58px; width: 64px; height: 64px; }
 }
+
+/* =========================================================================
+   Style sobre, inspiré de valentinperies.fr/classique :
+   titres en phrase (pas de capitales), arrondis doux, boutons en pilule,
+   filets fins, aucun halo. Toujours noir et blanc.
+   ========================================================================= */
+:root {
+  --head: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "B612 Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 18px;
+  --r1: 6px; --r2: 15px; --r3: 24px;
+  --glow: transparent;
+}
+:root, :root[data-theme="dark"] { --surface: #0d0d0e; --surface-2: #161617; --line: rgba(245, 245, 247, .14); --line-2: rgba(245, 245, 247, .26); --ink: #f5f5f7; --ink-2: #c7c7cc; --ink-3: #a0a0a6; }
+:root[data-theme="light"] { --bg: #ffffff; --bg-2: #f5f5f7; --surface: #f5f5f7; --surface-2: #ececef; --line: rgba(29, 29, 31, .14); --line-2: rgba(29, 29, 31, .3); --ink: #1d1d1f; --ink-2: #424245; --ink-3: #6e6e73; }
+body { font-size: 17px; line-height: 1.47; letter-spacing: 0; }
+
+/* plus aucun halo */
+.glow-text, .eyebrow, .when, .hero-role, .section h2 em, .nom em, .contact-card h2 em, .nav a.is-current, .project-kind, .project::after,
+.section h2, .contact-card h2 { text-shadow: none !important; }
+.btn-accent, .btn-accent:hover, .pill-live, .pill-award, .pill-game, .project .pill-live, .project .pill-game, .skill-icon, .card:hover, .project:hover { box-shadow: none !important; }
+.dot, .dot::after { box-shadow: none; }
+.section-head::after { filter: none !important; }
+
+/* titres */
+.section h2 { font: 600 clamp(2rem, 4.4vw, 3.4rem)/1.08 var(--head); letter-spacing: -0.03em; text-transform: none; }
+.section h2 em, .contact-card h2 em { color: var(--ink-3); }
+.logo-text { font: 600 18px/1 var(--head); letter-spacing: -0.01em; text-transform: none; }
+.project h3, .skill h3, .exp-head h3, .timeline h3, .module h3, .certs-head h3, .cert-group-titre h4, .cert h5, .post h3, .ailleurs-titre, .accordeon .plus > summary {
+  font-family: var(--head); font-weight: 600; letter-spacing: -0.02em; text-transform: none;
+}
+.project h3 { font-size: 1.7rem; } .skill h3 { font-size: 1.35rem; } .exp-head h3 { font-size: 1.7rem; } .timeline h3 { font-size: 1.3rem; }
+.module h3 { font-size: 1.15rem; } .certs-head h3 { font-size: 2rem; } .cert-group-titre h4 { font-size: 1.4rem; } .cert h5 { font-size: 1.1rem; }
+.post h3 { font-size: 1.35rem; line-height: 1.2; } .ailleurs-titre { font-size: 1.7rem; } .ailleurs-titre em { color: var(--ink-3); }
+.accordeon .plus > summary { font-size: 1.15rem; line-height: 1.3; }
+.stats strong { font: 600 2.6rem/1 var(--head); letter-spacing: -0.03em; }
+.nom { font: 700 clamp(3.4rem, 9.5vw, 8rem)/0.95 var(--head); letter-spacing: -0.045em; text-transform: none; }
+.nom em { color: var(--ink-3); -webkit-text-stroke: 0; }
+.hero-role { color: var(--ink-2); font-size: 13px; }
+.eyebrow, .hero-hello, .label, .when, .project-kind { font-family: var(--mono); letter-spacing: 0.02em; text-transform: none; font-size: 12.5px; }
+.eyebrow::before { content: none; }
+
+/* menu */
+.nav a { font: 500 14.5px/1 var(--text); letter-spacing: 0; text-transform: none; }
+.nav a.is-current { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* boutons en pilule */
+.btn, .btn-primary, .btn-ghost, .btn-accent, .filter, .theme-toggle, .lang button, .lang-switch button, .nav-btn, button.carousel-btn, .carousel-btn {
+  border-radius: 980px; min-height: 44px; font: 500 14.5px/1 var(--text); letter-spacing: 0; text-transform: none;
+}
+.btn { padding: 11px 20px; }
+.btn-primary, .btn-accent { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn-primary:hover, .btn-accent:hover { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-ghost { background: transparent; border: 1px solid var(--line-2); color: var(--ink); }
+.btn-ghost:hover, .filter.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filter { min-height: 38px; padding: 8px 16px; }
+.fiche .btn-accent { background: #f5f5f7; color: #000; border-color: #f5f5f7; }
+.fiche .btn-accent:hover { background: transparent; color: #f5f5f7; }
+
+/* pastilles et étiquettes */
+.pill, .pill-live, .pill-award, .pill-game, [class^="pill-"], [class*=" pill-"] { border-radius: 980px; font-family: var(--mono); letter-spacing: 0.01em; text-transform: none; font-size: 11.5px; }
+.chips li { border-radius: var(--r1); font-family: var(--mono); font-size: 12px; }
+
+/* cartes et blocs */
+.card, .project, .skill, .exp-card, .module, .cert, .post, .ailleurs-carte, .accordeon, .timeline-card { border-radius: var(--radius); }
+.card, .project { border: 1px solid var(--line); background: var(--surface); }
+.project { padding: 24px; }
+.project::before { border-radius: var(--radius) var(--radius) 0 0; }
+.project:hover, .card:hover { border-color: var(--line-2); }
+.project::after { color: #fff; font-family: var(--mono); letter-spacing: 0.02em; }
+.fiche { border-radius: var(--r3); }
+.fiche-droite { border-radius: var(--r2); }
+.contact-card { border-radius: var(--r3); }
+.skill-icon { border-radius: 10px; }
+.section-head { border-top: 1px solid var(--line); }
+.section-head::after { width: 96px; height: 96px; top: 6px; }
+.stats { border-radius: 0; }
+
+@media (max-width: 920px) {
+  .section-head::after { top: -50px; width: 60px; height: 60px; }
+  .nom { font-size: clamp(3.2rem, 15vw, 6rem); }
+}
