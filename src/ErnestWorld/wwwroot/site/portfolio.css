@@ -788,3 +788,5 @@ body { font-size: 17px; line-height: 1.47; letter-spacing: 0; }
   .section-head::after { top: -50px; width: 60px; height: 60px; }
   .nom { font-size: clamp(3.2rem, 15vw, 6rem); }
 }
+.lang-switch { border-radius: 980px; padding: 3px; }
+.lang-switch button { border-radius: 980px; min-height: 36px; }
