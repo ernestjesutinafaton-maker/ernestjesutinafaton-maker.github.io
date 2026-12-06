@@ -1,49 +1,50 @@
 /* =========================================================================
    Portfolio d'Ernest Afaton · page d'accueil
-   Direction éditoriale : un serif de titrage (Instrument Serif) avec des italiques, un texte neutre (Geist),
-   des étiquettes en chasse fixe (Fragment Mono). Texte crème sur fond chaud presque noir, filets fins,
-   une seule couleur d'accent (braise). Thème sombre par défaut, thème clair au choix.
-   Le portfolio est un site à part entière : aucune image des autres versions (3D, jeu, loisirs)
-   en dehors de leur carte, dans la section « Ailleurs ».
+   Direction : noir et blanc, avec des couleurs vives et lumineuses (halo) en touches. Titres en Bebas Neue,
+   étiquettes en Share Tech Mono, texte en Geist. Chaque projet est un personnage : image en noir et blanc
+   avec une seule zone vive (images générées par tools/images/build.py). Thème sombre par défaut ;
+   le thème clair garde les cartes illustrées sombres.
    ========================================================================= */
 
 :root {
-  --bg: #12100e;
-  --bg-2: #191613;
-  --surface: rgba(243, 237, 226, 0.03);
-  --surface-2: rgba(243, 237, 226, 0.07);
-  --line: rgba(243, 237, 226, 0.12);
-  --line-2: rgba(243, 237, 226, 0.26);
-  --ink: #f3ede2;
-  --ink-2: rgba(243, 237, 226, 0.78);
-  --ink-3: rgba(243, 237, 226, 0.55);
-  --accent: #e9a466;
-  --accent-text: #e9a466;
-  --on-accent: #14100c;
-  --soft: #d8c9b4;
-  --green: #34d399;
-  --radius: 4px;
-  --head: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --bg: #000;
+  --bg-2: #070707;
+  --surface: #0a0a0a;
+  --surface-2: #131313;
+  --line: #1f1f1f;
+  --line-2: #3a3a3a;
+  --ink: #fafafa;
+  --ink-2: #cfcfcf;
+  --ink-3: #8f8f8f;
+  --accent: #ff2a3a;
+  --accent-text: #ff4d5a;
+  --on-accent: #fff;
+  --soft: #d0d0d0;
+  --green: #2cff7a;
+  --glow: color-mix(in srgb, var(--accent) 55%, transparent);
+  --radius: 6px;
+  --head: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
   --text: "Geist", "Helvetica Neue", Arial, sans-serif;
-  --mono: "Fragment Mono", "SFMono-Regular", Consolas, monospace;
+  --mono: "Share Tech Mono", "SFMono-Regular", Consolas, monospace;
   --nav-h: 48px;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #f3eee5;
-  --bg-2: #ebe4d8;
-  --surface: rgba(27, 23, 20, 0.025);
-  --surface-2: rgba(27, 23, 20, 0.06);
-  --line: rgba(27, 23, 20, 0.12);
-  --line-2: rgba(27, 23, 20, 0.26);
-  --ink: #1b1714;
-  --ink-2: rgba(27, 23, 20, 0.78);
-  --ink-3: rgba(27, 23, 20, 0.56);
-  --accent: #c9762f;
-  --accent-text: #9a4f14;
-  --soft: #6e5a45;
-  --green: #047857;
+  --bg: #f4f4f2;
+  --bg-2: #eaeae7;
+  --surface: #fff;
+  --surface-2: #efefec;
+  --line: #dcdcd8;
+  --line-2: #b9b9b4;
+  --ink: #0a0a0a;
+  --ink-2: #2b2b2b;
+  --ink-3: #5c5c5c;
+  --accent: #e8132a;
+  --accent-text: #d00f26;
+  --soft: #444;
+  --green: #00a84f;
+  --glow: color-mix(in srgb, var(--accent) 30%, transparent);
   color-scheme: light;
 }
 
@@ -542,3 +543,114 @@ button { font: inherit; }
   .project[hidden] { display: flex !important; }
   a { text-decoration: none; }
 }
+
+
+/* =========================================================================
+   Noir et blanc, couleurs vives : habillage et personnages
+   ========================================================================= */
+
+.glow-text, .eyebrow, .when, .hero-role, .section h2 em, .nom em, .contact-card h2 em { text-shadow: 0 0 18px var(--glow); }
+em { font-style: normal; }
+
+/* Titres : Bebas Neue, en capitales */
+.logo-text { font: 400 30px/1 var(--head); letter-spacing: 0.04em; font-style: normal; }
+.section h2 { font: 400 clamp(3rem, 6.6vw, 5.6rem)/0.92 var(--head); letter-spacing: 0.01em; text-transform: uppercase; }
+.section h2 em, .contact-card h2 em { color: var(--accent-text); }
+.project h3, .skill h3, .exp-head h3, .timeline h3, .module h3, .certs-head h3, .cert-group-titre h4, .cert h5, .post h3, .ailleurs-titre {
+  font-family: var(--head); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase;
+}
+.project h3 { font-size: 2.5rem; line-height: 1; }
+.skill h3 { font-size: 2rem; }
+.exp-head h3 { font-size: 2.6rem; }
+.timeline h3 { font-size: 2rem; }
+.module h3 { font-size: 1.8rem; }
+.certs-head h3 { font-size: 3.4rem; }
+.cert-group-titre h4 { font-size: 2.3rem; }
+.cert h5 { font-size: 1.8rem; }
+.post h3 { font-size: 2rem; line-height: 1.05; }
+.ailleurs-titre { font-size: 2.8rem; }
+.ailleurs-titre em { color: var(--accent-text); }
+.accordeon .plus > summary { font: 400 2.1rem/1.1 var(--head); letter-spacing: 0.02em; text-transform: uppercase; }
+.stats strong { font: 400 3.6rem/1 var(--head); letter-spacing: 0.02em; }
+.eyebrow::before { content: "// "; color: var(--ink-3); text-shadow: none; }
+
+/* Menu et boutons */
+.nav { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+.nav a { font: 400 12.5px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; padding-top: 17px; }
+.nav a.is-current { border-bottom-color: var(--accent); text-shadow: 0 0 14px var(--glow); }
+.btn-accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 0 22px -4px var(--glow); }
+.btn-accent:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); box-shadow: 0 0 26px -4px rgba(255, 255, 255, .5); }
+.btn-ghost:hover, .filter.is-active { background: var(--ink); color: var(--bg); }
+.dot, .dot::after { background: var(--green); box-shadow: 0 0 10px var(--green); }
+.pill-live { box-shadow: 0 0 14px -4px var(--green); }
+.pill-award, .pill-game { box-shadow: 0 0 14px -4px var(--accent); }
+.chips li { border-radius: 3px; font-family: var(--mono); font-size: 12px; }
+
+/* Accueil : la fiche devant les montagnes, la lune et le personnage */
+.fiche { position: relative; overflow: hidden; border-radius: 10px; background: #000; isolation: isolate; }
+.fiche::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 26%), linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .55) 38%, rgba(0, 0, 0, 0) 66%), url("img/hero.webp") right 0 top -100px / auto 80% no-repeat;
+}
+.fiche-haut { border-bottom-color: rgba(255, 255, 255, .12); background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.nom { font: 400 clamp(5rem, 14vw, 12.5rem)/0.82 var(--head); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink); }
+.nom em { color: transparent; -webkit-text-stroke: 2px var(--ink); text-shadow: none; }
+.hero-hello, .hero-role { font-family: var(--mono); }
+.hero-role { color: var(--accent-text); }
+.hero-lead { color: #dcdcdc; }
+.fiche-infos div { padding: 10px 0; }
+.fiche-infos dd { font-size: 14px; }
+.fiche-actions { margin-top: 16px; }
+.fiche-droite {
+  align-self: end; padding: 18px 20px 20px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 8px;
+  background: rgba(0, 0, 0, .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.fiche-grille { align-items: end; min-height: 760px; padding-top: 72px; }
+.stats { border-top-color: rgba(255, 255, 255, .12); background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.stats li { border-left-color: rgba(255, 255, 255, .12); }
+:root[data-theme="light"] .fiche, :root[data-theme="light"] .fiche * { --ink: #fafafa; --ink-2: #dcdcdc; --ink-3: #9a9a9a; --line: #2a2a2a; --line-2: #4a4a4a; --bg: #000; --accent-text: #ff4d5a; }
+
+/* Sections et cartes */
+.card { border-radius: var(--radius); }
+.card:hover { border-color: var(--line-2); box-shadow: 0 0 36px -14px var(--glow); }
+.section-head { border-top-color: var(--line-2); }
+.skill-icon { border-radius: 4px; box-shadow: 0 0 16px -6px var(--glow); }
+.timeline li.is-current::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 14px var(--accent); }
+.contact-card { border-radius: 10px; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 62%), var(--surface); }
+:root[data-theme="light"] .contact-card { background: var(--surface); }
+
+/* Projets : chaque carte est un personnage (image en noir et blanc, une zone vive, halo) */
+.project { --c: var(--accent); position: relative; overflow: hidden; }
+.project::before {
+  content: ""; display: block; flex-shrink: 0; height: 210px; margin: -24px -24px 6px; padding: 0;
+  background: linear-gradient(0deg, var(--surface) 0%, transparent 45%), var(--art, none) center / cover no-repeat, #000;
+  border-bottom: 1px solid var(--line); color: inherit; font: inherit;
+}
+.project::after {
+  content: counter(projet, decimal-leading-zero); position: absolute; top: 14px; left: 18px;
+  color: var(--c); font: 400 13px/1 var(--mono); letter-spacing: 0.14em; text-shadow: 0 0 12px var(--c);
+}
+.project:hover { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 38px -10px var(--c); }
+.project .project-links a:hover { border-color: var(--c); color: var(--c); }
+.project .plus > summary, .project .plus-corps li::marker { color: var(--c); }
+.project-kind { color: var(--c); text-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent); }
+.project:nth-child(1)  { --art: url("img/perso-07.webp"); --c: #ff2a3a; }
+.project:nth-child(2)  { --art: url("img/perso-04.webp"); --c: #ff4fd0; }
+.project:nth-child(3)  { --art: url("img/perso-05.webp"); --c: #00e5ff; }
+.project:nth-child(4)  { --art: url("img/perso-06.webp"); --c: #3d7bff; }
+.project:nth-child(5)  { --art: url("img/perso-03.webp"); --c: #2cff7a; }
+.project:nth-child(6)  { --art: url("img/perso-01.webp"); --c: #2e9bff; }
+.project:nth-child(7)  { --art: url("img/perso-02.webp"); --c: #ff2a3a; }
+.project:nth-child(8)  { --art: url("img/amb-shadow.webp"); --c: #00e5ff; }
+.project:nth-child(9)  { --art: url("img/amb-nas.webp"); --c: #2cff7a; }
+.project:nth-child(10) { --art: url("img/amb-reseaux.webp"); --c: #3d7bff; }
+.project:nth-child(11) { --art: url("img/amb-nfc.webp"); --c: #00e5ff; }
+.project:nth-child(12) { --art: url("img/amb-wonka.webp"); --c: #ffb000; }
+.project:nth-child(13) { --art: url("img/amb-todo.webp"); --c: #ff4fd0; }
+.project:nth-child(14) { --art: url("img/amb-agenda.webp"); --c: #b6ff00; }
+.project:nth-child(15) { --art: url("img/amb-budget.webp"); --c: #3d7bff; }
+.project:nth-child(16) { --art: url("img/amb-rpg.webp"); --c: #ff2a3a; }
+.project .pill-live, .project .pill-game { color: var(--c); border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); box-shadow: 0 0 14px -4px var(--c); }
+:root[data-theme="light"] .project h3, :root[data-theme="light"] .project > p { color: var(--ink); }
+
+@media (max-width: 920px) { .fiche::before { background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .7) 55%, rgba(0, 0, 0, .25) 100%), url("img/hero.webp") 70% top / cover no-repeat; } }
