@@ -890,3 +890,67 @@ body { font-size: 17px; line-height: 1.47; letter-spacing: 0; }
       #000;
   }
 }
+
+/* ------------------------------------------------------------------ couleurs vives : badges et textes colorés */
+:root {
+  --v-red: #ff2a3a; --v-pink: #ff3fc4; --v-blue: #3d7bff; --v-green: #00e06f;
+  --v-cyan: #00cdf5; --v-amber: #ffb000; --v-violet: #a066ff;
+  --tm: 100%;                                   /* part de couleur dans les textes colorés */
+}
+:root[data-theme="light"] { --tm: 62%; }        /* sur fond blanc : un peu plus foncé, pour rester lisible */
+.skill, .fiche { --tm: 100%; }
+
+/* une couleur par section */
+#apropos { --c: var(--v-blue); }    #competences { --c: var(--v-violet); } #experience { --c: var(--v-red); }
+#projets { --c: var(--v-pink); }    #formation { --c: var(--v-amber); }    #journal { --c: var(--v-cyan); }
+#ailleurs { --c: var(--v-green); }  #contact { --c: var(--v-red); }
+
+.section .eyebrow, .section h2 em, .section .when, .section .lien-fleche, .section .cert-lien, .section .copy-label,
+:root[data-theme="light"] .section h2 em, :root[data-theme="light"] .contact-card h2 em { color: color-mix(in srgb, var(--c) var(--tm), #000); }
+.section .badge { background: var(--c); border-color: var(--c); color: #050505; font-weight: 700; border-radius: 980px; }
+.section .exp-list li::marker, .section .plus-corps li::marker, .section .accordeon .plus > summary::after { color: var(--c); }
+.section .chips li {
+  border-color: color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 14%, transparent);
+  color: color-mix(in srgb, var(--c) var(--tm), #000);
+}
+.timeline li.is-current::before { border-color: var(--c); background: var(--c); }
+
+/* badges pleins */
+.section .pill { background: var(--c); border-color: var(--c); color: #050505; font-weight: 700; }
+.section .pill-live { --c: var(--v-green); }
+.section .pill-award { --c: var(--v-amber); }
+
+/* projets : une couleur par carte */
+#projets-liste .project:nth-child(8n + 1) { --c: var(--v-red); }
+#projets-liste .project:nth-child(8n + 2) { --c: var(--v-pink); }
+#projets-liste .project:nth-child(8n + 3) { --c: var(--v-cyan); }
+#projets-liste .project:nth-child(8n + 4) { --c: var(--v-blue); }
+#projets-liste .project:nth-child(8n + 5) { --c: var(--v-green); }
+#projets-liste .project:nth-child(8n + 6) { --c: var(--v-violet); }
+#projets-liste .project:nth-child(8n + 7) { --c: var(--v-amber); }
+#projets-liste .project:nth-child(8n) { --c: var(--v-pink); }
+#projets-liste .project .project-kind, #projets-liste .project .plus > summary, #projets-liste .project .project-links a {
+  color: color-mix(in srgb, var(--c) var(--tm), #000);
+}
+#projets-liste .project .project-links a { border-bottom-color: var(--c); }
+#projets-liste .project .pill { --c: inherit; background: var(--c); border-color: var(--c); color: #050505; }
+#projets-liste .project .project-top::before { color: var(--c); }
+
+/* compétences : cartes sombres, titre, icône et technologies de la même couleur */
+.skills-grid > :nth-child(1) { --c: var(--v-cyan); }  .skills-grid > :nth-child(2) { --c: var(--v-violet); }
+.skills-grid > :nth-child(3) { --c: var(--v-pink); }  .skills-grid > :nth-child(4) { --c: var(--v-green); }
+.skills-grid > :nth-child(5) { --c: var(--v-amber); } .skills-grid > :nth-child(6) { --c: var(--v-red); }
+.skills-grid > :nth-child(7) { --c: var(--v-blue); }
+.skills-grid .skill h3 { color: var(--c); }
+.skills-grid .skill .skill-icon { background: var(--c); border-color: var(--c); color: #050505; }
+.skills-grid .skill .chips li { color: var(--c); border-color: color-mix(in srgb, var(--c) 70%, transparent); background: color-mix(in srgb, var(--c) 16%, transparent); }
+
+/* accueil */
+.fiche .status { padding: 5px 14px; border-radius: 980px; background: var(--v-green); color: #050505; font-weight: 700; }
+.fiche .status .dot, .fiche .status .dot::after { background: #050505; box-shadow: none; }
+.fiche .hero-role, :root[data-theme="light"] .fiche .hero-role { color: var(--v-cyan); text-shadow: none; }
+.fiche .fiche-infos .label, .fiche .fiche-infos dt { color: var(--v-amber); }
+.fiche .stats li:nth-child(1) strong { color: var(--v-pink); }
+.fiche .stats li:nth-child(2) strong { color: var(--v-cyan); }
+.fiche .stats li:nth-child(3) strong { color: var(--v-amber); }
+.fiche .stats li:nth-child(4) strong { color: var(--v-green); }
