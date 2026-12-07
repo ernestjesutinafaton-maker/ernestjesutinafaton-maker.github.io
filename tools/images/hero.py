@@ -62,15 +62,17 @@ x0 = int(1.5 * W - PEAK_AT * W)
 m = strip.crop((x0, 0, x0 + W, m.height))
 g = np.asarray(m, dtype="float32")
 bl = np.asarray(m.filter(ImageFilter.GaussianBlur(3)), dtype="float32")
-edge = (np.abs(np.diff(bl, axis=0, prepend=bl[:1])) + np.abs(np.diff(bl, axis=1, prepend=bl[:, :1]))) > 6.0
-tops = np.zeros(W, dtype=int)
-for x in range(W):
-    col = np.nonzero(edge[:, x])[0]
-    col = col[col > m.height * .36]              # on ignore le halo du ciel
-    tops[x] = col[0] if len(col) else m.height
-kk = 61                                          # crête lissée : plus de traits parasites
-pad = np.pad(tops, kk // 2, mode="edge")
-tops = np.array([np.median(pad[i:i + kk]) for i in range(W)]).astype(int)
+gm = np.hypot(np.diff(bl, axis=0, prepend=bl[:1]), np.diff(bl, axis=1, prepend=bl[:, :1]))
+en = np.asarray(Image.fromarray(np.clip(gm * 8, 0, 255).astype("uint8")).filter(ImageFilter.BoxBlur(14)), dtype="float32")   # « énergie » de relief : la roche en a, la brume non
+y0 = int(m.height * .30)                          # on ignore le halo du ciel
+tops = np.array([(np.nonzero(en[y0:, x] > 20)[0][:1] + y0).tolist() or [m.height] for x in range(W)]).ravel()
+ok = tops < m.height - 1                       # colonnes sans relief détecté : on prolonge la crête voisine
+tops = np.interp(np.arange(W), np.nonzero(ok)[0], tops[ok]).astype(int)
+def roll(a, k, f):
+    pd = np.pad(a, k // 2, mode="edge")
+    return np.array([f(pd[i:i + k]) for i in range(len(a))])
+tops = roll(roll(tops, 61, np.min), 61, np.max)    # fermeture : bouche les trous étroits dans la crête
+tops = roll(tops, 21, np.median).astype(int) + 9      # + 9 px : l'énergie déborde un peu sur la brume
 mask = np.zeros_like(g)
 for x, t in enumerate(tops):
     mask[t:, x] = 1
