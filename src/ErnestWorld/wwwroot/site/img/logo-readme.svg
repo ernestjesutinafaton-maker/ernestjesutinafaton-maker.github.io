@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Logo readme">
+<defs><clipPath id="t"><rect width="120" height="120" rx="28"/></clipPath>
+<radialGradient id="bg" cx=".5" cy=".42" r=".8"><stop offset="0" stop-color="#134e4a"/><stop offset=".55" stop-color="#092321"/><stop offset="1" stop-color="#030c0b"/></radialGradient>
+<radialGradient id="aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7ed8ce" stop-opacity=".85"/><stop offset=".45" stop-color="#14b8a6" stop-opacity=".35"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
+<filter id="glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="160"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="blur" filterUnits="userSpaceOnUse" x="-30" y="-30" width="180" height="180"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="blur2" filterUnits="userSpaceOnUse" x="-30" y="-30" width="180" height="180"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="relief" filterUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="160" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="h"/>
+<feSpecularLighting in="h" surfaceScale="4.5" specularConstant="1.25" specularExponent="22" lighting-color="#ffffff" result="sp"><fePointLight x="22" y="6" z="55"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="3.4" result="dsh"/><feOffset in="dsh" dy="3" result="dsh2"/>
+<feFlood flood-color="#030c0b" flood-opacity=".6"/><feComposite in2="dsh2" operator="in" result="shadow"/>
+<feColorMatrix in="SourceGraphic" type="matrix" values="0.651 0 0 0 0  0 0.894 0 0 0  0 0 0.867 0 0  0 0 0 1 0" result="tint"/>
+<feMerge><feMergeNode in="shadow"/><feMergeNode in="tint"/><feMergeNode in="sp2"/></feMerge></filter></defs>
+<g clip-path="url(#t)">
+<rect width="120" height="120" fill="url(#bg)"/>
+<circle cx="60" cy="62" r="52" fill="url(#aura)"/>
+<g fill="none" stroke="#7ed8ce" stroke-opacity=".16"><circle cx="60" cy="62" r="46"/><circle cx="60" cy="62" r="36" stroke-opacity=".1"/></g>
+<g fill="#fff"><circle cx="14" cy="22" r="1.1" opacity=".8"/><circle cx="100" cy="16" r="1.4" opacity=".9"/><circle cx="108" cy="92" r="1" opacity=".6"/><circle cx="20" cy="98" r="1.2" opacity=".7"/><circle cx="88" cy="106" r=".9" opacity=".5"/></g>
+<g filter="url(#blur)" opacity=".8"><g transform="translate(0 0)">
+<path d="M34 22h34l20 20v54a6 6 0 01-6 6H34a6 6 0 01-6-6V28a6 6 0 016-6z" fill="#ffffff"/><path d="M68 22v20h20" fill="#99f6e4"/>
+<path d="M40 62l12 9-12 9" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 82h20" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/></g></g>
+<g filter="url(#relief)">
+<path d="M34 22h34l20 20v54a6 6 0 01-6 6H34a6 6 0 01-6-6V28a6 6 0 016-6z" fill="#ffffff"/><path d="M68 22v20h20" fill="#99f6e4"/>
+<path d="M40 62l12 9-12 9" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 82h20" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/></g>
+<ellipse cx="60" cy="-6" rx="78" ry="42" fill="url(#gloss)" opacity=".55"/>
+</g>
+<rect x=".6" y=".6" width="118.8" height="118.8" rx="27.4" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"/></svg>
