@@ -838,3 +838,57 @@ body { font-size: 17px; line-height: 1.47; letter-spacing: 0; }
 .project-top { flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
 .project-top .pill { flex: none; white-space: nowrap; }
 .project-kind { min-width: 0; flex: 1 1 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ------------------------------------------------------------------ accueil : la lune allumée derrière les montagnes */
+.fiche::before {
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .72) 34%, rgba(0, 0, 0, 0) 66%), linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 22%), url("img/bg-hero.webp") right bottom / cover no-repeat;
+}
+.fiche::after { content: none; }
+
+/* certifications, journal, ailleurs : en gris, la couleur apparaît au survol */
+#formation img, #ailleurs img, #journal img { transition: filter .35s ease; }
+#formation :is(.cert, .cert-group, .module, .card, li, a):hover img, #formation img:hover,
+#ailleurs :is(a, .card, li, article):hover img, #journal :is(a, .card, li, article):hover img { filter: none; }
+.fiche::before {
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .62) 24%, rgba(0, 0, 0, 0) 40%), linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 18%), url("img/bg-hero.webp") right bottom / cover no-repeat;
+}
+
+/* ------------------------------------------------------------------ cartes de projets : le logo, et la capture au survol */
+#projets-liste .project { padding-top: 24px; }
+#projets-liste .project::before {
+  content: ""; display: block; flex-shrink: 0; height: 176px; margin: -24px -24px 8px; padding: 0; filter: none;
+  background: var(--logo) center / 130px 130px no-repeat, radial-gradient(ellipse at 50% 55%, #1a1a1d 0%, #09090a 72%);
+  border-bottom: 1px solid var(--line); transition: background-size .35s ease;
+}
+#projets-liste .project:hover::before { background-size: 146px 146px, auto; filter: none; }
+/* la capture : une fenêtre qui apparaît par-dessus le logo */
+#projets-liste .project::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 176px; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(9, 9, 10, .75) 0%, rgba(9, 9, 10, 0) 40%), var(--shot, none) center 16px / 86% auto no-repeat, #09090a;
+  border-radius: var(--radius) var(--radius) 0 0; opacity: 0; transition: opacity .35s ease;
+  color: inherit; text-shadow: none;
+}
+#projets-liste .project:hover::after, #projets-liste .project:focus-within::after { opacity: var(--shot-on, 0); }
+/* le numéro passe sur l'en-tête de la carte */
+#projets-liste .project-top::before {
+  content: counter(projet, decimal-leading-zero); position: absolute; top: 14px; left: 18px; z-index: 2;
+  color: #fff; font: 400 13px/1 var(--mono); letter-spacing: .02em; text-shadow: 0 0 8px #000;
+}
+#projets-liste .project:nth-child(1) { --logo: url("img/logo-ecopay.svg"); --shot: url("img/shot-ecopay.webp"); --shot-on: 1; }
+#projets-liste .project:nth-child(2) { --logo: url("img/logo-boutik.svg"); --shot: url("img/shot-boutik.webp"); --shot-on: 1; }
+#projets-liste .project:nth-child(3) { --logo: url("img/logo-monde.webp"); }
+#projets-liste .project:nth-child(4) { --logo: url("img/logo-metrics.svg"); --shot: url("img/shot-metrics.webp"); --shot-on: 1; }
+#projets-liste .project:nth-child(5) { --logo: url("img/logo-cascade.svg"); --shot: url("img/shot-cascade.webp"); --shot-on: 1; }
+#projets-liste .project:nth-child(6) { --logo: url("img/logo-readme.svg"); --shot: url("img/shot-readme.webp"); --shot-on: 1; }
+#projets-liste .project:nth-child(7) { --logo: url("img/logo-hivetown.svg"); }
+#projets-liste .project:nth-child(8) { --logo: url("img/logo-shadowcom.svg"); }
+#projets-liste .project:nth-child(9) { --logo: url("img/logo-nas.webp"); }
+#projets-liste .project:nth-child(10) { --logo: url("img/logo-reseaux.svg"); }
+#projets-liste .project:nth-child(11) { --logo: url("img/logo-nfc.svg"); }
+#projets-liste .project:nth-child(12) { --logo: url("img/logo-wonka.svg"); }
+#projets-liste .project:nth-child(13) { --logo: url("img/logo-todo.svg"); }
+#projets-liste .project:nth-child(14) { --logo: url("img/logo-agenda.svg"); }
+#projets-liste .project:nth-child(15) { --logo: url("img/logo-budget.svg"); }
+#projets-liste .project:nth-child(16) { --logo: url("img/logo-rpg.webp"); }
+@media (max-width: 920px) { #projets-liste .project::before, #projets-liste .project::after { height: 150px; } }
+@media (hover: none) { #projets-liste .project::after { display: none; } }
