@@ -838,3 +838,17 @@ body { font-size: 17px; line-height: 1.47; letter-spacing: 0; }
 .project-top { flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
 .project-top .pill { flex: none; white-space: nowrap; }
 .project-kind { min-width: 0; flex: 1 1 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ------------------------------------------------------------------ accueil : la lune allumée derrière les montagnes */
+.fiche::before {
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .72) 34%, rgba(0, 0, 0, 0) 66%), linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 22%), url("img/bg-hero.webp") right bottom / cover no-repeat;
+}
+.fiche::after { content: none; }
+
+/* certifications, journal, ailleurs : en gris, la couleur apparaît au survol */
+#formation img, #ailleurs img, #journal img { transition: filter .35s ease; }
+#formation :is(.cert, .cert-group, .module, .card, li, a):hover img, #formation img:hover,
+#ailleurs :is(a, .card, li, article):hover img, #journal :is(a, .card, li, article):hover img { filter: none; }
+.fiche::before {
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .62) 24%, rgba(0, 0, 0, 0) 40%), linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 18%), url("img/bg-hero.webp") right bottom / cover no-repeat;
+}
