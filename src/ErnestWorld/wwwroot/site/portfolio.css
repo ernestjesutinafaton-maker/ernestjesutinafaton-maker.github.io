@@ -841,7 +841,7 @@ body { font-size: 17px; line-height: 1.47; letter-spacing: 0; }
 
 /* ------------------------------------------------------------------ accueil : la lune allumée derrière les montagnes */
 .fiche::before {
-  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .72) 34%, rgba(0, 0, 0, 0) 66%), linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 22%), url("img/bg-hero.webp") right bottom / cover no-repeat;
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .72) 34%, rgba(0, 0, 0, 0) 66%), linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 22%), url("img/bg-hero-hd.webp") right bottom / cover no-repeat;
 }
 .fiche::after { content: none; }
 
@@ -850,7 +850,7 @@ body { font-size: 17px; line-height: 1.47; letter-spacing: 0; }
 #formation :is(.cert, .cert-group, .module, .card, li, a):hover img, #formation img:hover,
 #ailleurs :is(a, .card, li, article):hover img, #journal :is(a, .card, li, article):hover img { filter: none; }
 .fiche::before {
-  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .62) 24%, rgba(0, 0, 0, 0) 40%), linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 18%), url("img/bg-hero.webp") right bottom / cover no-repeat;
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .62) 24%, rgba(0, 0, 0, 0) 40%), linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 18%), url("img/bg-hero-hd.webp") right bottom / cover no-repeat;
 }
 
 /* ------------------------------------------------------------------ cartes de projets : le logo, et la capture au survol */
@@ -892,3 +892,14 @@ body { font-size: 17px; line-height: 1.47; letter-spacing: 0; }
 #projets-liste .project:nth-child(16) { --logo: url("img/logo-rpg.webp"); }
 @media (max-width: 920px) { #projets-liste .project::before, #projets-liste .project::after { height: 150px; } }
 @media (hover: none) { #projets-liste .project::after { display: none; } }
+
+/* téléphone : la lune reste visible, à droite du nom, et la montagne se fond dans le noir */
+@media (max-width: 760px) {
+  .fiche::before {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .62) 48%, rgba(0, 0, 0, 0) 70%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0) 250px, rgba(0, 0, 0, .78) 360px, #000 466px),
+      url("img/bg-hero-hd.webp") 66% -50px / auto 520px no-repeat,
+      #000;
+  }
+}
