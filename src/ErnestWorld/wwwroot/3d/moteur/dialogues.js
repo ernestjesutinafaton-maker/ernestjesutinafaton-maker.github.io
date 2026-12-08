@@ -131,7 +131,7 @@ export const DIALOGUES = {
       bulle: "Un stage à proposer ? C'est ici.",
       lignes: [
         "D'ici, on voit tout le royaume. Et le phare veille toute la nuit.",
-        "Ernest cherche un stage de 4 à 5 semaines, en développement ou en systèmes et réseaux.",
+        "Ernest cherche un stage de 2 mois, en développement ou en systèmes et réseaux.",
         "Le plus simple pour le joindre : l'email ou LinkedIn. Les liens sont juste là, dans le panneau.",
       ],
     },
@@ -140,7 +140,7 @@ export const DIALOGUES = {
       bulle: "An internship to offer? This is the place.",
       lignes: [
         "From up here you can see the whole kingdom. And the lighthouse keeps watch all night.",
-        "Ernest is looking for a 4 to 5 week internship, in software development or systems and networks.",
+        "Ernest is looking for a 2-month internship, in software development or systems and networks.",
         "The easiest way to reach him: email or LinkedIn. The links are right there, in the panel.",
       ],
     },

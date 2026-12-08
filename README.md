@@ -20,7 +20,7 @@ Les trois versions et la page des loisirs existent en français et en anglais (b
 
 **Portfolio :** https://ernestjesutinafaton-maker.github.io · **Royaume en 3D :** https://ernestjesutinafaton-maker.github.io/3d/ · **Jeu :** https://ernestjesutinafaton-maker.github.io/jeu/
 
-**Mon CV (PDF) :** https://ernestjesutinafaton-maker.github.io/CV_Ernest_Afaton.pdf · je recherche un stage de 4 à 5 semaines.
+**Mon CV (PDF) :** https://ernestjesutinafaton-maker.github.io/CV_Ernest_Afaton.pdf · je recherche un stage de 2 mois.
 
 ### Le royaume en 3D (`/3d/`)
 

@@ -282,7 +282,7 @@ public static class Bestiary
                 T("Il a été Scrum Master pendant son stage chez MyDil.", "He was Scrum Master during his internship at MyDil."),
                 HintPlace: "qg"),
             new(T("Quel stage Ernest recherche-t-il ?", "What internship is Ernest looking for?"),
-                T("Un stage de 4 à 5 semaines", "A 4-to-5-week internship"),
+                T("Un stage de 2 mois", "A 2-month internship"),
                 [T("Un stage de 6 mois", "A 6-month internship"), T("Un CDI", "A permanent job"), T("Rien du tout", "Nothing at all")],
                 T("Un stage court, en développement ou en systèmes et réseaux. Le Phare t'attend.", "A short internship, in development or in systems and networks. The Lighthouse awaits you."),
                 HintPlace: "phare"),
