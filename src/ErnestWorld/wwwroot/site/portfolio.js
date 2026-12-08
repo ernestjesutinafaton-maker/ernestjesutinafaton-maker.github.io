@@ -12,7 +12,7 @@
 
   var EN = {
     "meta.title": "Ernest Afaton · Developer portfolio",
-    "meta.description": "Portfolio of Ernest Afaton, second-year Computer Science Bachelor's student at EPSI Lyon (France): web and mobile apps, systems and networks, IoT. Looking for a 4 to 5 week internship.",
+    "meta.description": "Portfolio of Ernest Afaton, second-year Computer Science Bachelor's student at EPSI Lyon (France): web and mobile apps, systems and networks, IoT. Looking for a 2-month internship.",
 
     "skip": "Skip to content",
     "logo.label": "Back to the top of the page",
@@ -33,7 +33,7 @@
     "cv.btn": "My resume (PDF)",
 
     "hero.card": "Profile",
-    "hero.status": "Available for a 4 to 5 week internship",
+    "hero.status": "Available for a 2-month internship",
     "hero.hello": "Hi, I'm",
     "hero.role": "Web and mobile developer · Systems and networks · IoT",
     "hero.lead": "Second-year Computer Science Bachelor's student at EPSI Lyon, France. I build complete apps, set up infrastructure and prototype connected devices.",
@@ -51,14 +51,14 @@
     "about.workT": "How I work",
     "about.work": "Curious, thorough and independent. I was <strong>Scrum Master</strong> on 4 team projects, and I write about what I build in my Journal.",
     "about.seekT": "What I'm looking for",
-    "about.seek": "A <strong>4 to 5 week internship</strong> in software development or systems and networks. I speak French (native) and English (B2).",
+    "about.seek": "A <strong>2-month internship</strong> in software development or systems and networks. I speak French (native) and English (B2).",
     "about.loveT": "What I love",
     "about.love1": "Chess",
     "about.love2": "Football",
     "about.love3": "3D printing",
     "about.love4": "AI",
     "about.chess": "Challenge me at chess",
-    "facts.seekLong": "A 4 to 5 week internship, in software development or systems and networks",
+    "facts.seekLong": "A 2-month internship, in software development or systems and networks",
     "about.p1": "I'm in the second year of a Computer Science Bachelor's at EPSI Lyon, in the <strong>software design and development</strong> track, and I'm also preparing the <strong>BTS SIO, SLAM option</strong> (a French national IT diploma, 2027 exams).",
     "about.p2": "I have built several complete apps on my own (web, mobile, SaaS), and during my internship I developed a business platform and deployed a full system infrastructure by myself.",
     "about.p3": "I like going down the layers: from a PHP framework written without any library to a containerized NAS server reachable from anywhere. I'm looking for an internship to put these skills to work for a team.",
@@ -284,7 +284,7 @@
 
     "contact.eyebrow": "08 · Contact",
     "contact.title": "Have an internship to offer? <em>Let's talk.</em>",
-    "contact.text": "I'm looking for a 4 to 5 week internship in software development or systems and networks. The easiest way to reach me is by email or on LinkedIn.",
+    "contact.text": "I'm looking for a 2-month internship in software development or systems and networks. The easiest way to reach me is by email or on LinkedIn.",
     "contact.mail": "Send an email",
     "contact.copy": "Copy",
 
