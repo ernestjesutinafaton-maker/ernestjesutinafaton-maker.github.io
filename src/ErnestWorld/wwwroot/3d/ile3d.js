@@ -133,7 +133,7 @@ const EN = {
   "proj.eyebrow": "The great hall · Projects",
   "proj.title": "What I've built.",
   "p.ecopay": "A SaaS platform that collects school fees for private schools in West Africa, with Mobile Money payments and automatic reminders.",
-  "p.boutik": "Checkout, stock and credit sales for small shops, on Android, iPhone and desktop, even offline.",
+  "p.boutik": "Checkout, stock and credit sales for small shops, on Android, and on iPhone and desktop through the web, even offline.",
   "p.worldName": "Ernest's World",
   "p.world": "The game version of this portfolio: a 3D island with 16 places and 5 bosses, written in C# with Blazor.",
   "p.site": "Visit the site",

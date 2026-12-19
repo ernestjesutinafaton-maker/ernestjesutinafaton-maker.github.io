@@ -26,7 +26,7 @@ public static class Island
         new("banque", T("La Banque ÉcoPay", "The ÉcoPay Bank"), "ÉcoPay",
             T("Projet personnel · SaaS", "Personal project · SaaS"), T("Ouvrir la Banque ÉcoPay", "Open the ÉcoPay Bank"), 3, 0, typeof(Banque)),
         new("marche", T("Le Marché Boutik", "The Boutik Market"), "Boutik",
-            T("Projet personnel · mobile, bureau, web", "Personal project · mobile, desktop, web"), T("Visiter le Marché Boutik", "Visit the Boutik Market"), 0, 3, typeof(Marche)),
+            T("Projet personnel · mobile, web", "Personal project · mobile, web"), T("Visiter le Marché Boutik", "Visit the Boutik Market"), 0, 3, typeof(Marche)),
         new("observatoire", T("L'Observatoire", "The Observatory"), "Metrics AI",
             T("Projet personnel · IA", "Personal project · AI"), T("Grimper à l'Observatoire", "Climb the Observatory"), 3, -6, typeof(Observatoire)),
         new("arene", T("L'Arène Cascade", "The Cascade Arena"), T("Arène", "Arena"),

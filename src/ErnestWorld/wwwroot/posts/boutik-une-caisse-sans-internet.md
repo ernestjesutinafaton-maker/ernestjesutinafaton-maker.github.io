@@ -14,7 +14,7 @@ Dans beaucoup de boutiques, la connexion internet n'est pas garantie. Une caisse
 - encaisser une vente et imprimer un ticket ;
 - suivre le stock en temps réel ;
 - gérer les ventes à crédit, c'est-à-dire ce que chaque client doit encore ;
-- tourner sur **Android, iPhone et ordinateur** avec la même base de code.
+- tourner sur **Android**, et sur **iPhone et ordinateur** par la version web, avec la même base de code.
 
 Elle est aujourd'hui en test chez quatre commerces.
 
@@ -24,11 +24,10 @@ Une application classique interroge un serveur à chaque action. Boutik fait l'i
 
 La synchronisation est confiée à **PowerSync**. Quand le réseau est disponible, les modifications locales partent vers le serveur (**Supabase**, basé sur PostgreSQL), et celles des autres appareils redescendent. Quand il ne l'est pas, elles attendent simplement leur tour.
 
-## Une seule base de code, trois plateformes
+## Une seule base de code, deux plateformes
 
-- **React Native avec Expo** pour Android et iPhone ;
-- **Tauri** pour la version ordinateur ;
-- une version web pour le reste.
+- **React Native avec Expo** pour Android ;
+- une version web, installable sur l'écran d'accueil, pour l'iPhone et l'ordinateur (l'application iPhone viendra plus tard).
 
 Le tout est écrit en **TypeScript** et testé avec Vitest.
 
