@@ -1,484 +1,468 @@
 /* =========================================================================
-   Échec et Abyme · le chef d'orchestre de la page.
-   - le prélude (la pendule) pendant que le shader et les pièces se préparent ;
-   - la chute : la molette, le doigt ou les flèches font descendre d'étage en étage,
-     et la chute s'arrête à chaque « case » (un chapitre) ;
-   - les instruments (profondeur, coup joué, chute libre, son, langue) ;
-   - les tiroirs, qui s'ouvrent depuis les cases : Chess.com, le problème du jour, les casse-tête.
+   Échec et Abyme · le roi infini : le chef d'orchestre.
+   Il relie les règles (moteur/regles.js), le monde 3D (moteur/monde.js), le son, le duel,
+   et la page (menu, score, boutons). Rien de lourd ici : chaque pièce du puzzle fait son travail.
    ========================================================================= */
+import { World } from "./moteur/monde.js";
+import { ATTACK } from "./moteur/sprites.js";
+import { newGame, kingStatus, playKing, dangerMap, key, advanceDark, strike, strikeDelay, attackDelay, knockBack, activeBoss, pickAttack, moveBoss, attackZone } from "./moteur/regles.js";
+import { Sound } from "./moteur/audio.js";
+import { Duel } from "./moteur/duel.js";
 
-import { appliquerLangue, langue, t, nombre } from "./moteur/textes.js";
-import { installerSprite } from "./moteur/pieces.js";
-import { Descente, ARRETS, CYCLE, OPERA } from "./moteur/descente.js";
-import { Son } from "./moteur/son.js";
-import { remplirCase, afficherStats, afficherOuvertures, chargerStats } from "./moteur/chesscom.js";
-import { Probleme } from "./moteur/probleme.js";
-import { HuitDames, TourCavalier } from "./moteur/casse-tetes.js";
-import { notation } from "./moteur/plateau.js";
+/* ------------------------------------------------------------ les textes (FR / EN) */
 
-const root = document.documentElement;
-const $ = sel => document.querySelector(sel);
-const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const lisse = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const ROMAINS = ["I", "II", "III", "IV", "V", "VI", "VII"];
-
-appliquerLangue(langue());
-installerSprite();
-
-const son = new Son();
-const descente = new Descente($("#abyme"), { reduit });
-const cases = [...document.querySelectorAll(".case")];
-const idsCases = cases.map(c => c.id);
-
-/* ------------------------------------------------------------ l'état de la chute */
-
-const VITESSES = [1.1, 2, 3.2, 5.2]; // étages par seconde
-const etat = {
-  d: 0, cible: 0, vel: 0,
-  vitesse: 2,
-  auto: !reduit,
-  rapide: false,
-  entre: false,
-  pret: false,
-  aRecaler: false,
-  dir: 0,
-  derniereEntree: 0,
-  arriveeA: 0,
-  niveauSon: 0,
-  caseActive: -1,
-  souris: [0, 0],
-  decalage: [0, 0],
-  survol: false
+const TEXT = {
+  fr: {
+    back: "← Portfolio", score: "Score", depth: "Profondeur", best: "Record",
+    eyebrow: "Les loisirs d'Ernest Afaton",
+    sub: "Le roi infini. Fonce avant que les ténèbres te rattrapent, évite les échecs, affronte les boss.",
+    solo: "Jouer en solo", duel: "Duel de scores", rules: "Règles et commandes",
+    "l.pawn": "lance : pion", "l.silver": "argent : cavalier", "l.fire": "feu : fou", "l.laser": "laser : tour", "l.magic": "magie : dame", "l.poison": "poison : chimère",
+    "r.title": "Les règles",
+    "r.1": "Tu es le roi, la pièce noire. Tu avances d'une case, dans les huit directions, aussi vite et aussi souvent que tu veux.",
+    "r.2": "Une case attaquée par une pièce ennemie est interdite. Les menaces sont grisées sur le sol.",
+    "r.3": "Tu peux manger une pièce ennemie seulement si elle n'est pas protégée par une autre. Les boss aussi.",
+    "r.4": "Seuls les boss bougent, de gauche à droite sur leur rangée. Ils attaquent à distance : les cases visées s'allument en couleur, quitte-les avant que le coup parte, sinon ton roi est repoussé en arrière.",
+    "r.5": "Les ténèbres avancent derrière toi, de plus en plus vite. Si elles te rattrapent, c'est fini.",
+    "r.6": "Tous les 16 rangs, un boss seul : une pièce fusionnée (titan, chimère, reine, dragon). Mange-le ou dépasse-le. Pendant le combat, les ténèbres ralentissent.",
+    "r.7": "Score : 10 par rangée gagnée, plus les pièces mangées (pion 30, cavalier et fou 50, tour 80, boss 200 à 400).",
+    "r.keys": "Commandes",
+    "r.k": "Clique ou touche une case voisine. Ou : flèches ou ZQSD/WASD, diagonales avec le pavé numérique (7 9 1 3), Début/Fin/Page↑/Page↓. M coupe le son, Échap ouvre le menu.",
+    ok: "Compris",
+    "d.title": "Duel de scores",
+    "d.intro": "Entre le même code de salle que ton adversaire. Vous recevez les mêmes pièces aux mêmes rangées : le meilleur score gagne.",
+    "d.join": "Rejoindre", "d.start": "Lancer le duel", "d.back": "Retour",
+    pts: "points", again: "Rejouer", menu: "Menu",
+    // textes de la partie
+    check: "Échec ! Fuis !", boss: "Boss : ", mat: "Échec et mat", dark: "Englouti",
+    matWhy: "Le roi est resté en échec", hit: "Foudroyé", hitWhy: "L'attaque du boss t'a touché", bossDown: "Boss vaincu !", pushed: "Repoussé !", duelTimeout: "Connexion trop longue.", duelFailed: "Connexion impossible.", darkWhy: "Les ténèbres t'ont rattrapé",
+    record: "Nouveau record !", rows: "rangées", caught: "prises", bosses: "boss",
+    forbidden: "Case interdite", joined: "Salle rejointe. En attente de joueurs…", players: "joueur(s) dans la salle",
+    noRealtime: "Le temps réel n'est pas configuré sur ce site.", duelOver: "Fin du duel", youWin: "Tu gagnes le duel !", rank: "Classement",
+    names: { C: "Chancelier", A: "Archevêque", Q: "La Dame", Z: "L'Amazone" },
+  },
+  en: {
+    back: "← Portfolio", score: "Score", depth: "Depth", best: "Best",
+    eyebrow: "Ernest Afaton's hobbies",
+    sub: "The infinite king. Run before the darkness catches you, dodge checks, face the bosses.",
+    solo: "Play solo", duel: "Score duel", rules: "Rules and controls",
+    "l.pawn": "spear: pawn", "l.silver": "silver: knight", "l.fire": "fire: bishop", "l.laser": "laser: rook", "l.magic": "magic: queen", "l.poison": "poison: chimera",
+    "r.title": "The rules",
+    "r.1": "You are the king, the black piece. You move one square, in all eight directions, as fast and as often as you like.",
+    "r.2": "A square attacked by an enemy piece is forbidden. Threats are shaded on the floor.",
+    "r.3": "You can capture an enemy piece only if no other piece protects it. Bosses too.",
+    "r.4": "Only bosses move, left and right on their row. They attack from afar: targeted squares light up in colour, leave them before the blow lands, or your king is knocked back.",
+    "r.5": "Darkness advances behind you, faster and faster. If it catches you, it is over.",
+    "r.6": "Every 16 rows, a lone boss: a fused piece (titan, chimera, queen, dragon). Capture it or run past it. Darkness slows down during the fight.",
+    "r.7": "Score: 10 per row gained, plus captures (pawn 30, knight and bishop 50, rook 80, boss 200 to 400).",
+    "r.keys": "Controls",
+    "r.k": "Click or tap a neighbouring square. Or: arrow keys or WASD, diagonals with the numpad (7 9 1 3), Home/End/PageUp/PageDown. M mutes, Esc opens the menu.",
+    ok: "Got it",
+    "d.title": "Score duel",
+    "d.intro": "Enter the same room code as your opponent. You get the same pieces on the same rows: the best score wins.",
+    "d.join": "Join", "d.start": "Start the duel", "d.back": "Back",
+    pts: "points", again: "Play again", menu: "Menu",
+    check: "Check! Run!", boss: "Boss: ", mat: "Checkmate", dark: "Swallowed",
+    matWhy: "The king stayed in check", hit: "Struck down", hitWhy: "The boss attack hit you", bossDown: "Boss defeated!", pushed: "Knocked back!", duelTimeout: "Connection took too long.", duelFailed: "Could not connect.", darkWhy: "The darkness caught you",
+    record: "New record!", rows: "rows", caught: "captures", bosses: "bosses",
+    forbidden: "Forbidden square", joined: "Room joined. Waiting for players…", players: "player(s) in the room",
+    noRealtime: "Real time is not configured on this site.", duelOver: "Duel over", youWin: "You win the duel!", rank: "Ranking",
+    names: { C: "Chancellor", A: "Archbishop", Q: "The Queen", Z: "The Amazon" },
+  },
 };
 
-// Les arrêts se répètent à chaque cycle de la partie (la chute n'a pas de fond)
-function arretSuivant(x) {
-  const c = Math.max(0, Math.floor(x / CYCLE));
-  for (let k = c; k <= c + 1; k++) for (const a of ARRETS) { const L = a + k * CYCLE; if (L > x + 0.02) return L; }
-  return x;
-}
-function arretPrecedent(x) {
-  const c = Math.max(0, Math.floor(x / CYCLE));
-  for (let k = c; k >= Math.max(0, c - 1); k--) for (let i = ARRETS.length - 1; i >= 0; i--) {
-    const L = ARRETS[i] + k * CYCLE;
-    if (L < x - 0.02) return L;
-  }
-  return 0;
-}
-const niveauCase = (k, x) => ARRETS[k] + Math.max(0, Math.round((x - ARRETS[k]) / CYCLE)) * CYCLE;
-const indiceArret = L => ARRETS.indexOf(((Math.round(L) % CYCLE) + CYCLE) % CYCLE);
+let lang = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "fr";
+const t = (k) => TEXT[lang][k];
 
-function aller(L, rapide = false) {
-  etat.cible = Math.max(0, L);
-  etat.rapide = rapide;
-  etat.aRecaler = false;
-  etat.arriveeA = 0;
-  etat.derniereEntree = performance.now();
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute("data-lang", lang);
+  document.querySelectorAll("[data-i18n]").forEach((el) => { const v = TEXT[lang][el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
+  document.querySelectorAll("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+  try { localStorage.setItem("ernest-lang", lang); } catch (e) { /* rien */ }
 }
 
-// Une poussée de la molette ou du doigt : on ne dépasse pas la case suivante d'un seul geste
-function pousser(delta) {
-  if (!etat.entre || dialogueOuvert()) return;
-  etat.derniereEntree = performance.now();
-  etat.dir = Math.sign(delta) || etat.dir;
-  etat.rapide = false;
-  const bas = Math.max(0, arretPrecedent(etat.d) - 0.35), haut = arretSuivant(etat.d) + 0.35;
-  etat.cible = clamp(etat.cible + delta, bas, haut);
-  etat.aRecaler = true;
-  etat.arriveeA = 0;
-}
+/* ------------------------------------------------------------ la page */
 
-// Quand le geste s'arrête, la chute va jusqu'à la case la plus proche dans le sens du geste
-function recaler() {
-  const c = etat.cible;
-  let L;
-  if (etat.dir >= 0) {
-    L = arretSuivant(c - 0.3 - 0.02);
-  } else {
-    L = arretPrecedent(c + 0.3 + 0.02);
-  }
-  etat.cible = Math.max(0, L);
-  etat.aRecaler = false;
-}
-
-/* ------------------------------------------------------------ les tiroirs */
-
-const dialogueOuvert = () => !!document.querySelector("dialog[open]");
-const initialises = new Set();
-let probleme = null;
-
-const PREPARER = {
-  "tiroir-echiquier": () => afficherStats($("#contenu-echiquier")),
-  "tiroir-ouvertures": () => afficherOuvertures($("#contenu-ouvertures")),
-  "tiroir-probleme": () => { probleme = new Probleme($("#contenu-probleme"), son); return probleme.demarrer(); },
-  "tiroir-dames": () => new HuitDames($("#plateau-dames"), {
-    etat: $("#etat-dames"), compteur: $("#compteur-dames"), indice: $("#dames-indice"), effacer: $("#dames-effacer"), son
-  }),
-  "tiroir-cavalier": () => new TourCavalier($("#plateau-cavalier"), {
-    etat: $("#etat-cavalier"), indice: $("#cavalier-indice"), annuler: $("#cavalier-annuler"),
-    finir: $("#cavalier-finir"), recommencer: $("#cavalier-recommencer"), son
-  })
+const $ = (id) => document.getElementById(id);
+const el = {
+  hud: $("hud"), score: $("h-score"), depth: $("h-depth"), best: $("h-best"), mBest: $("m-best"),
+  banner: $("banner"), pops: $("pops"), flash: $("flash"), dpad: $("dpad"), legend: $("legend"),
+  menu: $("menu"), rules: $("rules"), duel: $("duel"), over: $("over"), boardDuel: $("h-duel"), gloom: $("gloom"),
 };
+const panels = [el.menu, el.rules, el.duel, el.over];
+function showPanel(p) { for (const x of panels) x.hidden = x !== p; }
 
-function ouvrir(id) {
-  const d = document.getElementById(id);
-  if (!d) return;
-  document.querySelectorAll("dialog[open]").forEach(o => { if (o !== d) o.close(); });
-  if (!d.open) d.showModal();
-  root.classList.add("tiroir-ouvert");
-  if (!initialises.has(id) && PREPARER[id]) {
-    initialises.add(id);
-    Promise.resolve(PREPARER[id]()).catch(err => console.error(err));
-  }
+let best = 0;
+let newRecord = false;        // la partie en cours a-t-elle battu le record ?
+try { best = Number(localStorage.getItem("abyme-best")) || 0; } catch (e) { /* rien */ }
+el.best.textContent = el.mBest.textContent = best;
+
+// Enregistre le record dès que possible : le joueur peut quitter avant le panneau de fin
+function saveBest() {
+  if (!state || state.score <= best) return;
+  best = state.score;
+  newRecord = true;
+  el.best.textContent = el.mBest.textContent = best;
+  try { localStorage.setItem("abyme-best", String(best)); } catch (e) { /* rien */ }
 }
 
-document.querySelectorAll("dialog.tiroir").forEach(d => {
-  d.addEventListener("close", () => {
-    if (!dialogueOuvert()) root.classList.remove("tiroir-ouvert");
-    etat.arriveeA = 0;
-    etat.derniereEntree = performance.now();
-  });
-  // Un clic sur le fond (hors du tiroir) le referme
-  d.addEventListener("click", e => { if (e.target === d) d.close(); });
-  d.querySelectorAll("[data-fermer]").forEach(b => b.addEventListener("click", () => d.close()));
-});
+/* ------------------------------------------------------------ l'état de la partie */
 
-document.addEventListener("click", e => {
-  const ouvreur = e.target.closest("[data-ouvrir]");
-  if (ouvreur) { ouvrir(ouvreur.dataset.ouvrir); return; }
-  const lien = e.target.closest("[data-aller]");
-  if (lien) {
-    e.preventDefault();
-    const d = lien.closest("dialog");
-    if (d) d.close();
-    const k = Number(lien.dataset.aller);
-    aller(niveauCase(k, etat.d), Math.abs(niveauCase(k, etat.d) - etat.d) > 12);
+const canvas = $("scene");
+let world;
+try {
+  world = new World(canvas);
+} catch (e) {
+  document.body.insertAdjacentHTML("beforeend", "<p class='noscript'>WebGL indisponible. / WebGL unavailable.</p>");
+  throw e;
+}
+const sound = new Sound();
+let state = null;
+let mode = "menu";            // « menu », « solo » ou « duel »
+let cooldown = 0;             // petit temps entre deux pas du roi
+let queued = null;            // le pas demandé pendant ce temps
+let fight = null;             // le combat de boss en cours : { id, phase, clock, pattern, cells }
+let pause = 0;                // secondes de cinématique : jeu et ténèbres arrêtés, commandes ignorées
+let met = new Set();          // les boss déjà présentés
+let strikeClock = 0;          // avant que l'attaque en cours frappe
+let checkers = [];            // les pièces qui mettent le roi en échec
+let lastMilestone = 0;
+let bannerTimer = 0;
+
+function backdrop() {          // un plateau pour faire joli derrière le menu
+  state = newGame(1 + Math.floor(Math.random() * 1e6));
+  world.setState(state);
+  world.mode = "menu";
+  world.snapCamera();
+}
+
+function say(text, cls = "", duration = 1500) {
+  el.banner.textContent = text;
+  el.banner.className = "banner on " + cls;
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => { el.banner.className = "banner"; }, duration);
+}
+
+function pop(gained, pos, big) {
+  if (!gained) return;
+  const p = world.project(pos);
+  const d = document.createElement("div");
+  d.className = "pop" + (big ? " big" : "");
+  d.textContent = "+" + gained;
+  d.style.left = p.x + "px"; d.style.top = p.y + "px";
+  el.pops.appendChild(d);
+  setTimeout(() => d.remove(), 1300);
+}
+world.hooks.popup = pop;
+
+function refreshHud() {
+  el.score.textContent = state.score;
+  el.depth.textContent = state.maxY;
+}
+
+function startGame(seed, how) {
+  mode = how;
+  cooldown = 0; queued = null; strikeClock = 0; checkers = [];
+  fight = null; pause = 0; met = new Set();
+  lastMilestone = 0;
+  newRecord = false;
+  state = newGame(seed);
+  world.setState(state);
+  world.mode = "game";
+  world.snapCamera();
+  world.hints(state);
+  showPanel(null);
+  el.hud.hidden = false;
+  el.legend.hidden = false;
+  el.dpad.hidden = false;
+  el.boardDuel.hidden = how !== "duel";
+  el.pops.innerHTML = "";
+  el.banner.className = "banner";
+  refreshHud();
+  if (how === "duel") { duel.reset(); duel.sendScore(0, 0, false); }
+}
+
+function toMenu() {
+  if (mode !== "menu") saveBest();         // partie quittée en route
+  mode = "menu";
+  fight = null; pause = 0;
+  el.banner.className = "banner";
+  el.hud.hidden = true; el.legend.hidden = true; el.dpad.hidden = true; el.boardDuel.hidden = true;
+  el.gloom.style.opacity = 0;
+  el.mBest.textContent = best;
+  backdrop();
+  showPanel(el.menu);
+}
+
+/* ------------------------------------------------------------ le jeu en temps réel */
+
+const playing = () => state && !state.over && mode !== "menu" && panels.every((p) => p.hidden);
+
+function tryMove(dx, dy) {
+  if (!playing() || pause > 0) return;
+  if (cooldown > 0) { queued = [dx, dy]; return; }
+  const x = state.king.x + dx, y = state.king.y + dy;
+  if (!kingStatus(state).moves.some((m) => m.x === x && m.y === y)) {
+    world.shake = Math.max(world.shake, 0.12);
+    sound.click();
+    say(t("forbidden"), "alert");
     return;
   }
-  if (e.target.closest("[data-remonter]")) aller(0, true);
-  if (e.target.closest("[data-continuer]")) aller(arretSuivant(etat.d));
-});
-
-// Quand la langue change, les tiroirs déjà remplis sont refaits dans la nouvelle langue
-document.addEventListener("langue", () => {
-  if (initialises.has("tiroir-echiquier")) afficherStats($("#contenu-echiquier"));
-  if (initialises.has("tiroir-ouvertures")) afficherOuvertures($("#contenu-ouvertures"));
-  majCaseVivante();
-  majInstruments(true);
-  majBoutons();
-  if (elEtat.dataset.cle) elEtat.textContent = t(elEtat.dataset.cle);
-});
-
-document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => appliquerLangue(b.dataset.setLang, true)));
-
-/* ------------------------------------------------------------ les cases vivantes */
-
-function majCaseVivante() {
-  const titre = $("#c1-titre"), texte = document.querySelector('[data-vivant="c1.texte"]');
-  if (!titre.querySelector(".chiffre-vivant")) { titre.textContent = t("c1.titreSecours"); texte.textContent = t("c1.texteSecours"); }
-  remplirCase(titre, texte).catch(() => {});
-  document.querySelector('[data-vivant="c6.sur"]').textContent = t("c6.sur");
-}
-majCaseVivante();
-
-/* ------------------------------------------------------------ les instruments */
-
-const elProfondeur = $("#profondeur"), elCoup = $("#coup"), repere = $(".rail-repere");
-ARRETS.forEach(a => {
-  const tic = document.createElement("span");
-  tic.className = "rail-tic";
-  tic.style.top = (a / (CYCLE - 1)) * 100 + "%";
-  $(".rail").appendChild(tic);
-});
-const boutonSon = $("#bouton-son"), boutonChute = $("#bouton-chute");
-let dernierNiveauAffiche = -1;
-
-function coupDuNiveau(n) {
-  const ply = ((n % CYCLE) + CYCLE) % CYCLE;
-  if (ply === 0) return t("hud.depart");
-  return `${Math.ceil(ply / 2)}${ply % 2 === 0 ? "…" : "."} ${notation(OPERA[ply - 1], langue())}`;
+  const events = playKing(state, x, y);
+  cooldown = 0.11;
+  world.kingMove(events, { x, y }, state);
+  sound.step();
+  if (events.captured) (events.captured.boss ? sound.bossDown() : sound.capture());
+  if (events.captured?.boss) celebrate(events.captured);
+  checkers = [];
+  refreshHud();
+  if (mode === "duel") duel.sendScore(state.score, state.maxY, false);
+  announce();
+  checkFight();
 }
 
-function majInstruments(force) {
-  const n = Math.round(etat.d);
-  if (n !== dernierNiveauAffiche || force) {
-    dernierNiveauAffiche = n;
-    elProfondeur.textContent = nombre(n);
-    elCoup.textContent = coupDuNiveau(n);
+/* ------------------------------------------------------------ le combat de boss */
+
+// Entre en combat quand un boss est à portée, en sort s'il est dépassé ou mangé
+function checkFight() {
+  const boss = activeBoss(state);
+  if (!boss) {
+    if (fight) { fight = null; world.clearAim(state); }
+    return;
   }
-  const dansCycle = (etat.d % CYCLE) / (CYCLE - 1);
-  repere.style.transform = `translateY(${clamp(dansCycle, 0, 1) * 100}cqh)`;
+  if (fight?.id === boss.id) return;
+  fight = { id: boss.id, phase: "rest", clock: 0.5, pattern: "", cells: [] };
+  if (met.has(boss.id)) return;
+  // Première rencontre : la caméra va voir le boss et la bannière donne son nom
+  met.add(boss.id);
+  pause = 2; queued = null;
+  world.cinematic(boss.x, boss.y, 1.7);
+  say(t("boss") + t("names")[boss.t], "boss cine", 1900);
+  sound.boss();
 }
 
-function majBoutons() {
-  boutonSon.setAttribute("aria-pressed", son.actif ? "true" : "false");
-  boutonChute.setAttribute("aria-pressed", etat.auto ? "true" : "false");
+function celebrate(boss) {
+  pause = 1.2; queued = null;
+  world.bossFall(boss.x, boss.y, boss.t, 1.1);
+  say(t("bossDown"), "boss cine", 1200);
 }
 
-let minuteurToast = 0;
-function toast(texte) {
-  let el = $(".toast");
-  if (!el) { el = document.createElement("p"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
-  el.textContent = texte;
-  el.classList.add("visible");
-  clearTimeout(minuteurToast);
-  minuteurToast = setTimeout(() => el.classList.remove("visible"), 1800);
+// En boucle : repos, glissade vers une colonne, visée (les cases s'allument), frappe
+function updateFight(dt) {
+  fight.clock -= dt;
+  if (fight.clock > 0) return;
+  const boss = activeBoss(state);
+  if (!boss) return;
+  if (fight.phase === "rest") {
+    const plan = pickAttack(state, boss);
+    moveBoss(state, boss, plan.x);
+    world.bossSlide(boss, state);
+    Object.assign(fight, { phase: "move", clock: 0.45, pattern: plan.pattern });
+  } else if (fight.phase === "move") {
+    const cells = attackZone(state, boss, fight.pattern);
+    if (!cells) { fight.phase = "rest"; fight.clock = 0.5; return; }
+    world.aim(boss, cells, state);
+    sound.check();
+    Object.assign(fight, { phase: "aim", clock: attackDelay(state), cells });
+  } else {
+    const hit = fight.cells.some((c) => c.x === state.king.x && c.y === state.king.y);
+    world.clearAim(state);
+    playAttackSound(boss.t);
+    world.bossStrike(boss, fight.cells);
+    fight.phase = "rest"; fight.clock = 1;
+    if (hit) {                          // touché : le roi est projeté en arrière
+      knockBack(state);
+      cooldown = 0.5; queued = null; checkers = [];
+      world.kingKnock(state);
+      say(t("pushed"), "alert");
+      checkFight();
+    }
+  }
 }
 
-boutonSon.addEventListener("click", () => {
-  if (!son.ctx) son.demarrer(true); else son.basculer();
-  majBoutons();
-  toast(t(son.actif ? "son.oui" : "son.non"));
+function playAttackSound(type) {
+  const n = ATTACK[type].name;
+  sound.hit(n === "laser" ? "laser" : n === "feu" ? "fire" : n === "magie" ? "magic" : "silver");
+}
+
+// Qui met le roi en échec ? Dès qu'il l'est, le compte à rebours démarre.
+function watchCheck() {
+  if (!state.check) { if (checkers.length) { checkers = []; world.threaten([], state); } return; }
+  if (checkers.length) return;
+  const k = state.king;
+  checkers = (dangerMap(state, k.y, k.y).get(key(k.x, k.y)) || []).map((p) => p.id);
+  strikeClock = strikeDelay(state);
+  world.threaten(checkers, state);
+  say(t("check"), "alert");
+  sound.check();
+}
+
+function tick(dt) {
+  if (!playing()) return;
+  if (pause > 0) { pause -= dt; return; }
+  cooldown -= dt;
+  if (cooldown <= 0 && queued) { const [dx, dy] = queued; queued = null; tryMove(dx, dy); }
+  const fell = advanceDark(state, fight ? dt * 0.5 : dt);     // ténèbres à moitié vitesse pendant un combat
+  if (state.over) { end(); return; }
+  if (fell.length) sound.fall();
+  world.darkStep(state, fell);
+  el.gloom.style.opacity = Math.max(0, Math.min(1, 1 - (state.king.y - state.dark - 0.5) / 4.5));
+
+  if (state.check && checkers.length) {
+    strikeClock -= dt;
+    if (strikeClock <= 0) {
+      const list = [...state.pieces.values()].filter((p) => checkers.includes(p.id));
+      strike(state);
+      if (list.length) playAttackSound(list[0].t);
+      end();
+    }
+  }
+  if (!state.over) checkFight();
+  if (!state.over && fight && pause <= 0) updateFight(dt);
+  if (!state.over) watchCheck();
+}
+
+function end() {
+  queued = null;
+  saveBest();
+  el.dpad.hidden = true;
+  if (state.reason === "dark") { world.swallow(); el.gloom.style.opacity = 1; }
+  else world.strikeFx(checkers);
+  const ended = state;
+  setTimeout(() => { if (state === ended && mode !== "menu") finish(); }, state.reason === "dark" ? 700 : 1700);
+}
+
+// Les annonces : un cap de profondeur (les boss ont leur propre entrée en scène)
+function announce() {
+  const m = Math.floor(state.maxY / 10);
+  if (m > lastMilestone) { lastMilestone = m; if (!el.banner.classList.contains("on")) say(`${m * 10} ${t("rows")}`); }
+}
+
+/* ------------------------------------------------------------ la fin de la partie */
+
+function finish() {
+  saveBest();
+  if (mode === "duel") duel.sendScore(state.score, state.maxY, true);
+  sound.fall();
+  $("o-why").textContent = t(state.reason + "Why");
+  $("o-title").textContent = t(state.reason);
+  $("o-score").textContent = state.score;
+  $("o-stats").textContent = `${state.maxY} ${state.maxY === 1 ? t("rows").slice(0, -1) : t("rows")} · ${state.captures} ${t("caught")} · ${state.bossesKilled} ${t("bosses")}` + (newRecord ? " · " + t("record") : "");
+  $("o-rank").hidden = mode !== "duel";
+  if (mode === "duel") renderList($("o-rank"), duel.list());
+  showPanel(el.over);
+}
+
+/* ------------------------------------------------------------ le duel */
+
+function renderList(ol, list) {
+  ol.innerHTML = "";
+  list.forEach((p, i) => {
+    const li = document.createElement("li");
+    if (p.me) li.className = "me";
+    if (p.dead) li.className += " dead";
+    li.innerHTML = `<span></span><span></span>`;
+    li.children[0].textContent = `${i + 1}. ${p.name}`;
+    li.children[1].textContent = `${p.score}  ·  ${p.depth}`;
+    ol.appendChild(li);
+  });
+}
+
+// « Lancer » reste bloqué hors salle, ou tant qu'un joueur de la salle a une partie en cours
+function refreshStart() { $("d-start").disabled = !duel.canStart; }
+
+const duel = new Duel({
+  onPlayers: (list) => { renderList($("d-list"), list); $("d-state").textContent = `${list.length} ${t("players")}`; refreshStart(); },
+  onStart: (seed) => {
+    if (mode === "duel" && state && !state.over) return;      // on ne coupe jamais une partie en cours
+    startGame(seed, "duel");
+  },
+  onScore: (list) => { renderList(el.boardDuel, list); if (!el.over.hidden) renderList($("o-rank"), list); refreshStart(); },
 });
-boutonChute.addEventListener("click", () => basculerChute());
 
-function basculerChute() {
-  etat.auto = !etat.auto;
-  etat.arriveeA = 0;
-  etat.derniereEntree = performance.now() - 2000;
-  majBoutons();
-  toast(t(etat.auto ? "chute.oui" : "chute.non"));
+// Quitte la salle et vide aussitôt l'écran du duel
+function leaveDuel() {
+  const done = duel.leave();
+  $("d-list").innerHTML = "";
+  $("d-state").textContent = "";
+  refreshStart();
+  return done;
 }
 
-function changerVitesse(sens) {
-  etat.vitesse = clamp(etat.vitesse + sens, 0, VITESSES.length - 1);
-  toast(t("vitesse", { v: t("vitesses")[etat.vitesse] }));
-}
-
-/* ------------------------------------------------------------ les gestes */
-
-addEventListener("wheel", e => {
-  if (!etat.entre || dialogueOuvert()) return;
+$("b-duel").addEventListener("click", () => { sound.click(); showPanel(el.duel); $("d-state").textContent = duel.available ? "" : t("noRealtime"); });
+$("d-back").addEventListener("click", async () => { sound.click(); await leaveDuel(); toMenu(); });
+$("d-start").addEventListener("click", () => { sound.click(); duel.start(); });
+$("d-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  let dy = e.deltaY;
-  if (e.deltaMode === 1) dy *= 32;
-  else if (e.deltaMode === 2) dy *= innerHeight;
-  pousser(clamp(dy, -300, 300) * 0.0035);
-}, { passive: false });
-
-let doigt = null;
-addEventListener("touchstart", e => {
-  if (!etat.entre || dialogueOuvert() || e.touches.length !== 1) return;
-  doigt = { y: e.touches[0].clientY };
-}, { passive: true });
-addEventListener("touchmove", e => {
-  if (!doigt || dialogueOuvert()) return;
-  const y = e.touches[0].clientY;
-  const dy = y - doigt.y;
-  doigt.y = y;
-  if (Math.abs(dy) > 0) { e.preventDefault(); pousser(-dy * 0.012); }
-}, { passive: false });
-addEventListener("touchend", () => { doigt = null; });
-
-addEventListener("pointermove", e => {
-  if (e.pointerType !== "mouse") return;
-  etat.souris = [e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5];
+  const code = $("d-code").value.trim().toUpperCase();
+  if (!code) return;
+  sound.click();
+  $("d-state").textContent = "…";
+  $("d-start").disabled = true;
+  // join() renvoie false si on a quitté entre-temps : on n'affiche alors plus rien
+  try { if (await duel.join(code)) { $("d-state").textContent = t("joined"); refreshStart(); } }
+  catch (err) { $("d-state").textContent = t({ noRealtime: "noRealtime", timeout: "duelTimeout" }[err.message] || "duelFailed"); }
 });
 
-document.querySelector(".cases").addEventListener("pointerenter", () => { etat.survol = true; }, true);
-document.querySelector(".cases").addEventListener("pointerleave", () => { etat.survol = false; }, true);
+/* ------------------------------------------------------------ les commandes */
 
-addEventListener("keydown", e => {
-  if (!etat.entre) {
-    if (etat.pret && !e.ctrlKey && !e.metaKey && !e.altKey && !["Tab", "Shift", "Control", "Alt", "Meta"].includes(e.key)) {
-      const cible = document.activeElement;
-      if (cible && cible.id === "entrer-muet" && (e.key === "Enter" || e.key === " ")) return;
-      if (cible && cible.tagName === "A" && e.key === "Enter") return;
-      e.preventDefault();
-      entrer(true);
-    }
-    return;
-  }
-  if (dialogueOuvert() || e.ctrlKey || e.metaKey || e.altKey) return;
-  const surBouton = e.target.closest && e.target.closest("button, a, input, select, textarea");
-  switch (e.key) {
-    case "ArrowDown": case "PageDown": case "j":
-      e.preventDefault(); aller(arretSuivant(Math.max(etat.d, etat.cible))); break;
-    case "ArrowUp": case "PageUp": case "k":
-      e.preventDefault(); aller(arretPrecedent(Math.min(etat.d, etat.cible))); break;
-    case "Home": e.preventDefault(); aller(0, true); break;
-    case "End": e.preventDefault(); aller(ARRETS[ARRETS.length - 1] + Math.floor(etat.d / CYCLE) * CYCLE); break;
-    case " ":
-      if (surBouton) return;
-      e.preventDefault(); basculerChute(); break;
-    case "f": case "F": ouvrir("tiroir-feuille"); break;
-    case "m": case "M": boutonSon.click(); break;
-    case "?": ouvrir("tiroir-aide"); break;
-    case "[": changerVitesse(-1); break;
-    case "]": changerVitesse(1); break;
-    default:
-      if (/^[1-7]$/.test(e.key)) { const k = Number(e.key) - 1; aller(niveauCase(k, etat.d), Math.abs(niveauCase(k, etat.d) - etat.d) > 12); }
-  }
+$("b-solo").addEventListener("click", () => { sound.click(); startGame(1 + Math.floor(Math.random() * 2 ** 30), "solo"); });
+$("b-rules").addEventListener("click", () => { sound.click(); showPanel(el.rules); });
+document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => { sound.click(); showPanel(mode === "menu" ? el.menu : null); }));
+$("o-again").addEventListener("click", () => {
+  sound.click();
+  if (mode === "duel") { showPanel(el.duel); el.hud.hidden = true; el.legend.hidden = true; el.boardDuel.hidden = true; }
+  else startGame(1 + Math.floor(Math.random() * 2 ** 30), "solo");
+});
+$("o-menu").addEventListener("click", async () => { sound.click(); if (mode === "duel") await leaveDuel(); toMenu(); });
+$("b-menu").addEventListener("click", async () => { sound.click(); if (mode === "duel") await leaveDuel(); toMenu(); });
+addEventListener("pagehide", () => { if (mode !== "menu") saveBest(); });      // lien « Portfolio » ou onglet fermé
+$("b-sound").addEventListener("click", (e) => { sound.on = !sound.on; e.currentTarget.setAttribute("aria-pressed", String(sound.on)); });
+document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.setLang; applyLang(); }));
+el.dpad.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-d]"); if (!b) return;
+  const [dx, dy] = b.dataset.d.split(",").map(Number);
+  tryMove(dx, dy);
 });
 
-/* ------------------------------------------------------------ le prélude */
-
-const prelude = $("#prelude"), elEtat = $("#prelude-etat"), bobine = $(".bobine i");
-
-// Les graduations des deux cadrans de la pendule
-document.querySelectorAll(".graduations").forEach(g => {
-  let html = "";
-  for (let i = 0; i < 60; i++) {
-    const grand = i % 5 === 0, a = (i / 60) * Math.PI * 2;
-    const r1 = grand ? 33 : 36.5, r2 = 39.5;
-    html += `<line x1="${(Math.sin(a) * r1).toFixed(2)}" y1="${(-Math.cos(a) * r1).toFixed(2)}" x2="${(Math.sin(a) * r2).toFixed(2)}" y2="${(-Math.cos(a) * r2).toFixed(2)}" class="${grand ? "tic-grand" : "tic"}"/>`;
-  }
-  g.innerHTML = html;
+// Clic sur le plateau : la case doit être voisine du roi
+canvas.addEventListener("pointerdown", (e) => {
+  if (mode === "menu" || !state) return;
+  const c = world.pick(e.clientX, e.clientY);
+  if (!c) return;
+  const dx = c.x - state.king.x, dy = c.y - state.king.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) === 1) tryMove(dx, dy);
+  else if (dx !== 0 || dy !== 0) tryMove(Math.sign(dx), Math.sign(dy));     // plus loin : on avance d'un pas dans cette direction
 });
-$(".cadran-g").classList.add("tourne");
 
-function entrer(avecSon) {
-  if (etat.entre || !etat.pret) return;
-  etat.entre = true;
-  son.demarrer(avecSon);
-  son.pendule();
-  prelude.classList.add("leve");
-  $(".cadran-g").classList.remove("tourne");
-  $(".cadran-d").classList.add("tourne");
-  root.classList.add("dedans");
-  majBoutons();
-  setTimeout(() => { prelude.hidden = true; }, 1400);
-  etat.derniereEntree = performance.now();
-  etat.arriveeA = performance.now() + 2500;
-  const k = idsCases.indexOf(decodeURIComponent(location.hash.slice(1)));
-  if (k > 0) setTimeout(() => aller(ARRETS[k], ARRETS[k] > 12), 900);
-  $("#cases").focus({ preventScroll: true });
+const KEYS = {
+  ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+  w: [0, 1], z: [0, 1], s: [0, -1], a: [-1, 0], q: [-1, 0], d: [1, 0],
+  8: [0, 1], 2: [0, -1], 4: [-1, 0], 6: [1, 0], 7: [-1, 1], 9: [1, 1], 1: [-1, -1], 3: [1, -1],
+  Home: [-1, 1], PageUp: [1, 1], End: [-1, -1], PageDown: [1, -1],
+};
+addEventListener("keydown", (e) => {
+  if (e.target instanceof HTMLInputElement) return;
+  if (e.key === "Escape") { if (mode !== "menu") $("b-menu").click(); else if (!el.rules.hidden) showPanel(el.menu); return; }
+  if (e.key === "m" || e.key === "M") { $("b-sound").click(); return; }
+  const d = KEYS[e.key] || KEYS[e.key.toLowerCase()];
+  if (d && mode !== "menu") { e.preventDefault(); tryMove(d[0], d[1]); }
+});
+
+/* ------------------------------------------------------------ la boucle d'image */
+
+let last = performance.now();
+function frame(now) {
+  const dt = (now - last) / 1000; last = now;
+  tick(Math.min(dt || 0.016, 0.05));
+  world.update(dt || 0.016);
+  el.flash.classList.toggle("on", (world.flash || 0) > 0.55);
+  world.render();
+  requestAnimationFrame(frame);
 }
 
-$("#entrer").addEventListener("click", e => { e.stopPropagation(); entrer(true); });
-$("#entrer-muet").addEventListener("click", e => { e.stopPropagation(); entrer(false); });
-prelude.addEventListener("click", e => { if (!e.target.closest("a, button")) entrer(true); });
-
-async function preparer() {
-  const debut = performance.now();
-  const avancer = p => {
-    bobine.style.transform = `scaleX(${p})`;
-    const cle = p < 0.35 ? "prelude.etat0" : p < 0.8 ? "prelude.etat1" : "prelude.etat2";
-    if (elEtat.dataset.cle !== cle) {
-      elEtat.dataset.cle = cle;
-      elEtat.removeAttribute("data-i18n");
-      elEtat.textContent = t(cle);
-    }
-  };
-  avancer(0.05);
-  chargerStats(); // en avance : les chiffres seront là quand on arrivera à la case II
-  let message = "prelude.pret";
-  try {
-    await descente.preparer(avancer);
-  } catch (err) {
-    console.warn("La chute ne peut pas être dessinée :", err);
-    root.classList.add("sans-webgl");
-    message = "prelude.sansWebgl";
-  }
-  await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2500))]);
-  const reste = 1700 - (performance.now() - debut);
-  if (reste > 0) await new Promise(r => setTimeout(r, reste));
-  avancer(1);
-  elEtat.dataset.cle = message;
-  elEtat.textContent = t(message);
-  etat.pret = true;
-  prelude.classList.add("pret");
-  $("#entrer").focus({ preventScroll: true });
-}
-preparer();
-
-/* ------------------------------------------------------------ chaque image */
-
-let avant = performance.now(), derniereD = -1;
-
-function majCases(maintenant) {
-  let active = -1;
-  cases.forEach((el, k) => {
-    const L = niveauCase(k, etat.d);
-    const ecart = etat.d - L;
-    const a = 1 - lisse(0.12, 0.6, Math.abs(ecart));
-    if (Math.abs(ecart) < 0.4) active = k;
-    el.style.opacity = a.toFixed(3);
-    el.style.transform = reduit ? "" : `translate3d(0, ${(-ecart * 60).toFixed(1)}px, 0) scale(${(1 + ecart * 0.1).toFixed(4)})`;
-    const visible = a > 0.02;
-    if (el.classList.contains("visible") !== visible) el.classList.toggle("visible", visible);
-  });
-  if (active !== etat.caseActive) {
-    if (etat.caseActive >= 0) { const ancien = cases[etat.caseActive]; ancien.inert = true; ancien.classList.remove("active"); }
-    etat.caseActive = active;
-    if (active >= 0) {
-      const el = cases[active];
-      el.inert = false;
-      el.classList.add("active");
-      if (etat.entre) {
-        $("#annonce").textContent = t("annonce", { num: ROMAINS[active], titre: el.querySelector("h2").textContent });
-        try { history.replaceState(null, "", active === 0 ? location.pathname + location.search : "#" + idsCases[active]); } catch (e) { /* fichier local */ }
-      }
-    }
-  }
-}
-cases.forEach(c => { c.inert = true; });
-
-function sonsDeChute() {
-  const n = Math.floor(etat.d + 1e-4);
-  if (n === etat.niveauSon) return;
-  if (n > etat.niveauSon) {
-    const ply = ((n % CYCLE) + CYCLE) % CYCLE;
-    const san = ply ? OPERA[ply - 1] : "";
-    if (san.endsWith("#")) son.mat();
-    son.toc({ force: 0.75, prise: san.includes("x"), echec: san.includes("+"), aigu: (ply % 6) / 6 - 0.3 });
-  } else {
-    son.toc({ force: 0.35, aigu: 0.8 });
-  }
-  etat.niveauSon = n;
-}
-
-function image(maintenant) {
-  requestAnimationFrame(image);
-  const dt = Math.min(0.05, (maintenant - avant) / 1000);
-  avant = maintenant;
-
-  if (etat.entre) {
-    // Le geste est fini : on va à la case la plus proche
-    if (etat.aRecaler && maintenant - etat.derniereEntree > (doigt ? 1e9 : 200)) recaler();
-
-    // La chute libre : on reste un moment à chaque case, puis on continue
-    if (etat.auto && !dialogueOuvert() && !etat.rapide && !etat.survol && maintenant - etat.derniereEntree > 2500) {
-      const surArret = Math.abs(etat.d - etat.cible) < 0.004 && indiceArret(etat.cible) >= 0 && Math.abs(etat.cible - Math.round(etat.cible)) < 1e-6;
-      if (surArret) {
-        if (!etat.arriveeA) etat.arriveeA = maintenant;
-        const el = cases[indiceArret(etat.cible)];
-        const lecture = clamp(3000 + el.textContent.trim().length * 25, 6000, 13000);
-        if (maintenant - etat.arriveeA > lecture) aller(arretSuivant(etat.cible));
-      }
-    } else if (etat.survol || dialogueOuvert()) etat.arriveeA = 0;
-
-    // Le mouvement : une vitesse qui s'adapte doucement, sans dépasser la cible
-    const vmax = VITESSES[etat.vitesse] * (etat.rapide ? 4.5 : 1);
-    const ecart = etat.cible - etat.d;
-    const voulue = clamp(ecart * 2.6, -vmax, vmax);
-    etat.vel += (voulue - etat.vel) * (1 - Math.exp(-dt * 5));
-    const suivant = etat.d + etat.vel * dt;
-    if (Math.sign(etat.cible - suivant) !== Math.sign(ecart) || Math.abs(ecart) < 0.0008) {
-      etat.d = etat.cible; etat.vel = 0; etat.rapide = false;
-    } else etat.d = suivant;
-    if (etat.d < 0) { etat.d = 0; etat.vel = 0; }
-    sonsDeChute();
-  }
-
-  // La souris décale un peu la vue
-  etat.decalage[0] += (etat.souris[0] * 26 - etat.decalage[0]) * (1 - Math.exp(-dt * 2));
-  etat.decalage[1] += (etat.souris[1] * 18 - etat.decalage[1]) * (1 - Math.exp(-dt * 2));
-
-  if (etat.d !== derniereD) {
-    majCases(maintenant);
-    majInstruments(false);
-    derniereD = etat.d;
-  }
-
-  // Sur un téléphone, un tiroir ouvert couvre tout l'écran : inutile de dessiner dessous
-  const cache = dialogueOuvert() && innerWidth < 720;
-  if (etat.pret && !cache && descente.pret) descente.rendre(etat.d, maintenant / 1000, reduit ? [0, 0] : etat.decalage);
-}
-requestAnimationFrame(image);
-majCases(performance.now());
-majInstruments(true);
-majBoutons();
-
-document.addEventListener("visibilitychange", () => { descente.reprendre(); avant = performance.now(); });
+if (new URLSearchParams(location.search).has("debug")) window.abyme = { world, tick, tryMove, get state() { return state; }, get fight() { return fight; } };   // pour les essais
+applyLang();
+backdrop();
+requestAnimationFrame(frame);
