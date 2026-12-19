@@ -86,7 +86,7 @@ export const DIALOGUES = {
       lignes: [
         "Sept bannières, sept familles de compétences. Laisse-moi te les présenter.",
         "Développement web : Next.js, React, Symfony, Laravel, Three.js. Et le C# avec .NET : Blazor WebAssembly, xUnit.",
-        "Le mobile : React Native, Expo, Tauri, avec la synchronisation hors connexion. Le back-end : PostgreSQL, Supabase, Node.js, FastAPI.",
+        "Le mobile : React Native, Expo, avec la synchronisation hors connexion. Le back-end : PostgreSQL, Supabase, Node.js, FastAPI.",
         "Systèmes et réseaux : Linux, Active Directory, Docker, la haute disponibilité HSRP et VRRP.",
         "L'IoT : Raspberry Pi, Arduino, NFC. Et la méthode : Scrum, Git, GitHub Actions, les tests unitaires.",
       ],
@@ -97,7 +97,7 @@ export const DIALOGUES = {
       lignes: [
         "Seven banners, seven skill families. Let me introduce them.",
         "Web development: Next.js, React, Symfony, Laravel, Three.js. And C# with .NET: Blazor WebAssembly, xUnit.",
-        "Mobile: React Native, Expo, Tauri, with offline sync. Back end: PostgreSQL, Supabase, Node.js, FastAPI.",
+        "Mobile: React Native, Expo, with offline sync. Back end: PostgreSQL, Supabase, Node.js, FastAPI.",
         "Systems and networks: Linux, Active Directory, Docker, HSRP and VRRP high availability.",
         "IoT: Raspberry Pi, Arduino, NFC. And the method: Scrum, Git, GitHub Actions, unit tests.",
       ],
