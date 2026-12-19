@@ -192,7 +192,7 @@ lance un duel en temps réel. Plus on avance, plus ça s'accélère.
 | `moteur/duel.js` | Les duels en temps réel entre deux joueurs |
 | `moteur/effets.js`, `moteur/encre.js`, `moteur/audio.js` | Les effets, le rendu « encre » et les sons |
 
-Les sept personnages 3D ont été générés à partir d'images avec TRELLIS, puis gardés dans `modeles/` (format `.glb`).
+Les sept personnages 3D ont été générés à partir d'images avec TRELLIS, puis gardés dans `modeles/` (format `.glb`, compressés avec Draco et WebP : 1,4 Mo au total).
 
 ## Lancer le site en local
 

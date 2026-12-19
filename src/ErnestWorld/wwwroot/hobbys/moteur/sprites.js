@@ -9,6 +9,15 @@
 import * as THREE from "../../lib/three/three.module.js";
 import { stickerOutline } from "./encre.js";
 import { GLTFLoader } from "../../lib/three/loaders/GLTFLoader.js";
+import { DRACOLoader } from "../../lib/three/loaders/DRACOLoader.js";
+
+// Les modèles .glb sont compressés avec Draco (géométrie) et WebP (textures) : 16 Mo avant, 1,4 Mo après.
+// Le décodeur Draco est partagé avec la page /3d/ (dossier lib/three/libs/draco).
+let dracoLoader = null;
+function gltfLoader() {
+  dracoLoader ??= new DRACOLoader().setDecoderPath(new URL("../../lib/three/libs/draco/gltf/", import.meta.url).href);
+  return new GLTFLoader().setDRACOLoader(dracoLoader);
+}
 
 export const clothClock = { value: 0 };          // horloge des étoffes, lue par monde.js
 
@@ -58,7 +67,7 @@ function spriteTexture(name) {
 const models = new Map();
 function loadModel(name) {
   if (!models.has(name)) {
-    models.set(name, new GLTFLoader().loadAsync(new URL(`../modeles/${name}.glb`, import.meta.url).href).then((gltf) => {
+    models.set(name, gltfLoader().loadAsync(new URL(`../modeles/${name}.glb`, import.meta.url).href).then((gltf) => {
       let mesh = null;
       gltf.scene.traverse((o) => { if (o.isMesh && !mesh) mesh = o; });
       if (!mesh) throw new Error("modèle sans forme : " + name);
